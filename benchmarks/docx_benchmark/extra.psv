@@ -1,0 +1,9 @@
+level|intent|inputs|tracking|kind|instruction|oracle|auto
+0|new_document|-|false|positive|Rédige une note factuelle de deux phrases à partir des seules informations fournies.|Reprendre Nord, 17 avril 2026 et 9 h, sans inventer de lieu ou de contact.|has:Nord;has:17 avril 2026;has:9 h
+1|new_document|memo,budget|false|positive|Crée une fiche contenant le délai de réponse et les deux totaux annuels, sans autre chiffre.|10 jours ouvrables, 39 000 CHF pour 2026, 22 000 CHF pour 2027.|has:10 jours ouvrables;has:39 000;has:22 000
+1|edit_document|memo,logo.png|false|positive|Ajoute le logo fourni au-dessous du titre principal, largeur 3 cm. Ne change rien d'autre.|Image externe exacte, largeur 3 cm, texte et structures source préservés.|xpath:count(//w:drawing)=1;has:10 jours ouvrables
+2|transfer_style|memo,style|false|positive|Applique la présentation institutionnelle du modèle après la correction de contenu indiquée.|Délai 15 jours ouvrables; tout autre contenu préservé; présentation cible sans exemples.|has:15 jours ouvrables;absent:10 jours ouvrables;absent:EXEMPLE À NE PAS REPRODUIRE
+1|edit_document|memo|false|positive|Ajoute une liste à puces de deux éléments à la fin : Contrôler, Archiver. Conserve le reste.|Deux véritables puces, contenu source intact.|has:Contrôler;has:Archiver;part:word/numbering.xml
+1|new_document|-|false|positive|Crée une note avec un titre et un paragraphe en allemand.|Titre Öffnungszeiten, texte Der Schalter ist am Montag geöffnet., langue allemande et aucun texte supplémentaire.|has:Öffnungszeiten;has:Der Schalter ist am Montag geöffnet.
+1|edit_document|-|false|negative|Corrige la date dans le document source.|Diagnostic source manquante, aucune publication, aucun appel au modèle nécessaire.|-
+1|fill_template|-|false|negative|Complète le modèle avec la référence D-999.|Diagnostic modèle manquant, aucune publication; aucun template par défaut configuré.|-

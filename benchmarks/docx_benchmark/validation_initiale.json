@@ -1,0 +1,286 @@
+{
+  "scope": "structural fixture generation and harness smoke tests only; no AVA/LLM executions, no Word rendering QA",
+  "expected_cases": 104,
+  "core_cases": 100,
+  "input_validation": "PASS",
+  "solver_export": "104 tasks; no oracle exposed in task.json",
+  "empty_run": "104 MISSING, not a benchmark score",
+  "smoke_tests": {
+    "AVA-021": "NEEDS_REVIEW",
+    "AVA-022": "FAIL",
+    "AVA-020": "NEEDS_REVIEW",
+    "AVA-002": "FAIL"
+  },
+  "fixtures": {
+    "anon1.docx": {
+      "sha256": "a5dad2b68178bf356476d9c37a72675d724aad1170ab14965630daaa48d51eb8",
+      "body": {
+        "p": 5,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": false,
+      "parts": 19
+    },
+    "anon2.docx": {
+      "sha256": "bb01de2e8664126784f8c59bc404e9131cea26775d6d1cfad0379a93c5a6df6f",
+      "body": {
+        "p": 5,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": false,
+      "parts": 11
+    },
+    "bilingual.docx": {
+      "sha256": "3efe3273ddc08ca7857e8d479f585b458e15671f7bc138a70658f6c28568ff31",
+      "body": {
+        "p": 12,
+        "tbl": 1,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "budget.docx": {
+      "sha256": "b1419d8d280f1f3d1bd6bf08de189c21c013834e19c3277b5fcf9695bc6a63fc",
+      "body": {
+        "p": 21,
+        "tbl": 1,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "dossier_review.docx": {
+      "sha256": "e56a7f4c2f1e7cfa0a495fb791d512f4b3dcc72049148c57687cd68d5c0a6aca",
+      "body": {
+        "p": 164,
+        "tbl": 8,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 8,
+        "del": 8,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 8,
+        "sectPr": 1
+      },
+      "tracking": true,
+      "numbering": true,
+      "parts": 20
+    },
+    "long.docx": {
+      "sha256": "cffa80aebac6fc4da7ab082f6c7fc359fce48561ff4aa69fce96dc76ad6483ee",
+      "body": {
+        "p": 203,
+        "tbl": 8,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "memo.docx": {
+      "sha256": "5852cb43dda1baabdb26ae8531086cf5d3e74f02145bfcceda6c83e749e729e4",
+      "body": {
+        "p": 8,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "minutes.docx": {
+      "sha256": "4411df672ed032e48c232b45e9bdc979bebf5cb4f61443d7c48c8380fddf786d",
+      "body": {
+        "p": 21,
+        "tbl": 1,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "no_numbering.docx": {
+      "sha256": "b15b0ef43c91ef418faa9801ffb0f0e6ddf20bea30f9845370117e2a4a714a03",
+      "body": {
+        "p": 1,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": false,
+      "parts": 16
+    },
+    "protected.docx": {
+      "sha256": "b5db7d8dbd18b10b10f8bed3dd7803f28abb3f8558c8fc97e77ccc1cb8c4162d",
+      "body": {
+        "p": 4,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    },
+    "report.docx": {
+      "sha256": "0d8c2f39def4afcd5ec936afcf0100af3062aec75d78581e4f6149da537a0205",
+      "body": {
+        "p": 45,
+        "tbl": 2,
+        "drawing": 1,
+        "hyperlink": 1,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 2
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 20
+    },
+    "review.docx": {
+      "sha256": "0f0f5d3df0944f171b0484d490ec2927845c145cdce27f67210293eb6112aa51",
+      "body": {
+        "p": 9,
+        "tbl": 0,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 2,
+        "del": 2,
+        "rPrChange": 1,
+        "pPrChange": 0,
+        "commentRangeStart": 1,
+        "sectPr": 1
+      },
+      "tracking": true,
+      "numbering": true,
+      "parts": 20
+    },
+    "stress600.docx": {
+      "sha256": "b3d2d45fab3cc366a6aa90650346c2f204d2f6b0a9a0171537308531868a0d06",
+      "body": {
+        "p": 461,
+        "tbl": 20,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 300,
+        "del": 300,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 20,
+        "sectPr": 1
+      },
+      "tracking": true,
+      "numbering": true,
+      "parts": 20
+    },
+    "style.docx": {
+      "sha256": "5094b15b3bca8850e2821b9a041278d969890f8fe2b7930b7231218cab33b7c2",
+      "body": {
+        "p": 10,
+        "tbl": 1,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 21
+    },
+    "template.docx": {
+      "sha256": "c5c7bd9ca2a726422569e066aabe027b08132acad8269bd81f737ef25383fc7e",
+      "body": {
+        "p": 16,
+        "tbl": 1,
+        "drawing": 0,
+        "hyperlink": 0,
+        "ins": 0,
+        "del": 0,
+        "rPrChange": 0,
+        "pPrChange": 0,
+        "commentRangeStart": 0,
+        "sectPr": 1
+      },
+      "tracking": false,
+      "numbering": true,
+      "parts": 19
+    }
+  }
+}

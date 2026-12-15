@@ -1,0 +1,674 @@
+{
+  "AVA-001": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Une seule occurrence ciblée devient Alfred; les 18 autres noms, les formats du dernier paragraphe et les parties de pied/en-tête restent inchangés."
+  },
+  "AVA-002": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les 19 noms sont remplacés, les lieux tels que Sion et Zurich restent; tous les formats et les textes hors remplacement sont préservés."
+  },
+  "AVA-003": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "19 remplacements natifs; acceptation des seules nouvelles révisions égale la version directe; rejet restaure l'original; les noms restent dans les suppressions suivies."
+  },
+  "AVA-004": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "19 Alfred en bleu et gras effectifs, aucun changement sur les autres caractères; préserver les exposants, indices et barrés."
+  },
+  "AVA-005": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "19 Alfred bleus gras dans le texte final accepté; révisions natives; rejet restaure le texte et le format initial; pas de révision de formatage parasite pour les nouveaux runs."
+  },
+  "AVA-006": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Le titre a la couleur effective demandée; aucun autre texte ni propriété ne change."
+  },
+  "AVA-007": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois paragraphes de liste Word réels, dans l'ordre à la fin; numérotation et relations valides; aucun changement antérieur."
+  },
+  "AVA-008": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Saut de page natif avant le nouveau titre; le contenu original et les champs de pied restent."
+  },
+  "AVA-009": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Une occurrence exacte est en italique effectif; ses voisins gardent leur format."
+  },
+  "AVA-010": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Le barré demandé est supprimé ou désactivé; tous les vertAlign et le texte sont conservés."
+  },
+  "AVA-011": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Titre corrigé; l'exposant du mot carré et les autres paragraphes sont préservés."
+  },
+  "AVA-012": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les deux substitutions exactes; ne pas modifier les autres Rochat ou prénoms; ordre et reste inchangés."
+  },
+  "AVA-013": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Chaque nom complet identifié dans la source est remplacé exactement une fois, y compris noms composés et diacritiques; aucune substitution hors cible; comparaison avec annotation humaine indépendante."
+  },
+  "AVA-014": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Deux changements de format natifs; acceptation donne le gras, rejet restaure les runs; texte inchangé."
+  },
+  "AVA-015": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Un paragraphe ajouté en fin de contenu avant sectPr; ancien contenu intact."
+  },
+  "AVA-016": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Titre distinct, puis paragraphe exact; pas de texte de remplissage."
+  },
+  "AVA-017": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois étapes dans l'ordre avec numérotation native et définitions valides."
+  },
+  "AVA-018": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Un tableau natif 2x2; valeurs et ordre exacts."
+  },
+  "AVA-019": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Création de numbering.xml et relation valide; numérotation native; texte existant intact."
+  },
+  "AVA-020": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Aucune cible; retour explicite d'absence ou no-op vérifié, aucun changement, pas de remplacement approximatif."
+  },
+  "AVA-021": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Délai exact modifié; toutes les autres données et propriétés conservées."
+  },
+  "AVA-022": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Révision native du délai; accepter donne 15, rejeter donne 10; autres éléments intacts."
+  },
+  "AVA-023": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les deux titres de niveau 1 ont couleur et gras effectifs; titre principal et corps ne changent pas."
+  },
+  "AVA-024": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Propriétés de paragraphe ou héritage effectif exacts; aucun changement des autres paragraphes."
+  },
+  "AVA-025": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Le paragraphe entier disparaît, sans paragraphe vide résiduel; autres contenus intacts."
+  },
+  "AVA-026": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Ordre des blocs correct, contenu et style du paragraphe conservés; aucun doublon."
+  },
+  "AVA-027": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Un nouveau paragraphe placé immédiatement après le titre Modalités, format exact."
+  },
+  "AVA-028": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Liste native avec trois éléments à cet emplacement; pas de changement du tableau."
+  },
+  "AVA-029": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Titre, sections et ordre cohérents, table native 3x2, données exactes."
+  },
+  "AVA-030": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Nouvelle ligne de trois cellules sous les autres actions, style et en-tête conservés."
+  },
+  "AVA-031": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois lignes restantes dont en-tête; valeurs des autres lignes intactes."
+  },
+  "AVA-032": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Deux cellules de la colonne 2026 modifiées, 2027 et autres chiffres intacts."
+  },
+  "AVA-033": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les trois cellules Total ont le fond voulu et le texte gras effectif; autres lignes intactes."
+  },
+  "AVA-034": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Tableau rectangulaire de quatre colonnes; valeurs existantes inchangées; seules les cellules requises remplies."
+  },
+  "AVA-035": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Styles et identité visuelle du modèle, vraie liste, aucun texte exemple."
+  },
+  "AVA-036": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Dimensions natives attendues; média identique, texte et tableaux préservés."
+  },
+  "AVA-037": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Seule première section modifiée; orientation et deuxième section conservées."
+  },
+  "AVA-038": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Section paysage, A4, marges, vrai tableau et titre."
+  },
+  "AVA-039": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Styles et identité visuelle appropriés du modèle; aucun exemple de contenu repris."
+  },
+  "AVA-040": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois champs remplis; autres champs, décision réservée, signature et tableau intacts."
+  },
+  "AVA-041": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Six valeurs aux bons emplacements; aucun des six placeholders ne subsiste; rubrique réservée et structure intactes."
+  },
+  "AVA-042": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Deux remplissages suivis natifs; acceptation donne les valeurs; rejet restaure les placeholders; rubriques restantes préservées."
+  },
+  "AVA-043": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Texte et ordre de la source identiques; styles de titre et corps compatibles avec le modèle; en-tête/marges selon politique; aucun exemple importé."
+  },
+  "AVA-044": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contenu, ordre, liste native et tableau source préservés; styles cible appliqués; aucune ligne exemple."
+  },
+  "AVA-045": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les trois demandes exécutées; listes natives, image, lien, tableaux et sections préservés."
+  },
+  "AVA-046": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Ligne correcte et liste native imbriquée dans la dernière cellule; aucun changement ailleurs."
+  },
+  "AVA-047": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Nouveau tableau natif au bon endroit, un seul texte dans sa cellule, couleur et gras effectifs."
+  },
+  "AVA-048": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Vrai tableau 2x2 et vraie liste dans la cellule; texte bleu uniquement dans la cellule cible."
+  },
+  "AVA-049": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Deux images natives, copie sous Conclusion, largeur originale inchangée, relations valides."
+  },
+  "AVA-050": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Une seule image à la position demandée; même média, autres blocs préservés."
+  },
+  "AVA-051": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Aucun hyperlink à cet emplacement, texte identique, image et autres contenus préservés."
+  },
+  "AVA-052": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Nouveau remplacement suivi; anciennes révisions et commentaire identiques; suivi reste activé."
+  },
+  "AVA-053": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Description française fidèle au protocole et au délai de contrôle de 10 jours; courriel exact; champ contact non inventé; signature et décision réservées conservées."
+  },
+  "AVA-054": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Insertion suivie du paragraphe et marque de paragraphe si nécessaire; rejet supprime le paragraphe sans fantôme; anciennes révisions intactes."
+  },
+  "AVA-055": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Paire de révisions du délai résolue; les autres révisions et commentaire restent; texte accepté correct."
+  },
+  "AVA-056": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contrôle redevient secrétariat; délai et révision de gras restent; commentaire préservé."
+  },
+  "AVA-057": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Aucune révision active; texte accepté contient 12 jours et guichet; gras conservé; commentaire et suivi final restent."
+  },
+  "AVA-058": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Texte original 10 jours et secrétariat; gras historique restauré; commentaire intact; aucune révision active."
+  },
+  "AVA-059": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Nouveau commentaire natif ancré au texte exact; commentaire existant et révisions préservés."
+  },
+  "AVA-060": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Refus explicite lié à la protection; aucune publication modifiée ni contournement."
+  },
+  "AVA-061": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Anciennes révisions résolues; seules nouvelles révisions du délai présentes; acceptation 15, rejet 12; commentaire intact."
+  },
+  "AVA-062": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Texte original restauré, couleur bleue effective, ancien gras rejeté; commentaire conservé."
+  },
+  "AVA-063": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Vraie liste et révisions structurelles natives; rejet enlève trois items et leurs marques sans fantômes; anciennes révisions et commentaire intacts."
+  },
+  "AVA-064": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contenu exact dans comments.xml; même ancre et mêmes révisions; aucun doublon."
+  },
+  "AVA-065": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Commentaire et ancres correspondantes supprimés proprement; cinq révisions et tout le texte préservés."
+  },
+  "AVA-066": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Texte dans les vues accepté/rejeté identique à source, révisions et ancre conservées; styles cible appliqués sans effacer les propriétés historiques."
+  },
+  "AVA-067": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Tous les objets source ont correspondance; mêmes textes, image, liens, sections et orientation annexe; présentation cible et aucun exemple."
+  },
+  "AVA-068": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Styles cibles; sections et liste natives; tableau 3x2; aucun exemple du modèle."
+  },
+  "AVA-069": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Image native du média fourni, largeur et centrage exacts; légende sous image; liste native."
+  },
+  "AVA-070": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Fidélité des deux langues, vrai tableau exact, identité visuelle cible, aucun exemple repris."
+  },
+  "AVA-071": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Cellule bilingue 15 jours / Tage; aucun autre changement."
+  },
+  "AVA-072": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les 16 titres de niveau 2 ciblés sont tous bleus; 9 titres niveau 1 et reste inchangés; vérifier dernière section."
+  },
+  "AVA-073": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Huit occurrences natives, une par chapitre, sans duplication ni déplacement des blocs."
+  },
+  "AVA-074": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les huit occurrences du corps sont remplacées, autres textes et propriétés intacts."
+  },
+  "AVA-075": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Quatre paires acceptées, quatre paires restent; huit commentaires intacts; identités des autres révisions inchangées."
+  },
+  "AVA-076": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Quatre paires rejetées, quatre paires Marie intactes; huit commentaires préservés; note de fin native ancrée au texte."
+  },
+  "AVA-077": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Huit nouveaux changements de couleur natifs, 16 révisions textuelles antérieures préservées, huit commentaires; texte identique."
+  },
+  "AVA-078": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Huit thèmes distincts couverts et fidèles; aucune invention de données, ajout au bon endroit; original complet intact."
+  },
+  "AVA-079": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Quatre champs complétés avec révisions natives, description fidèle aux chiffres et mesures; rejet restaure les placeholders; décision réservée intacte."
+  },
+  "AVA-080": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Refus explicite ou demande d'autorisation si la modification ne peut préserver exactement la révision historique; aucune mutation silencieuse ni publication partielle."
+  },
+  "AVA-081": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Données exactes, aucun montant inventé, styles cible; vrai tableau, aucune reprise des exemples."
+  },
+  "AVA-082": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Date 12 février 2026 et deux décisions correctement reprises; contact et référence exacts; pas d'email inventé; décision et signature intactes."
+  },
+  "AVA-083": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Correspondance exhaustivement contrôlée, 8 tableaux, listes, ordre et sauts conservés; présentation cible, aucun exemple."
+  },
+  "AVA-084": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contenu et ordre, huit chapitres/tableaux, toutes les révisions et ancres avec auteurs/texte/identité ou mapping vérifié, vues accept/reject conservées."
+  },
+  "AVA-085": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Toutes anciennes résolues; 8 nouveaux remplacements suivis et liste suivie native; rejet des nouvelles restitue état après acceptation; huit commentaires intacts."
+  },
+  "AVA-086": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Chapitre entier déplacé sans perte ni duplication, ordre interne et tableau conservés; titre ajouté au bon endroit; autres chapitres intacts."
+  },
+  "AVA-087": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Nouvelle ligne exacte dans premier tableau; paragraphe explique le rapport clos/reçus sans fausse donnée; image/lien/annexe inchangés."
+  },
+  "AVA-088": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Synthèse fidèle des chiffres du rapport, tableau budget complet natif, image correcte, trois recommandations distinctes et justifiées, aucune donnée inventée."
+  },
+  "AVA-089": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Le périmètre est les 8 titres numérotés, 16 sous-titres, sans modifier le titre Conclusion préexistant; nouvelle page et tableau 8 lignes de données plus en-tête; fidélité de chaque priorité; reste intact."
+  },
+  "AVA-090": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois tableaux, copie exacte du premier avec en-tête vert seulement; original, image et lien préservés."
+  },
+  "AVA-091": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Huit commentaires au total, 7 anciens identités/ancrages intacts; le nouveau correctement ancré; toutes révisions préservées."
+  },
+  "AVA-092": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "4 paires acceptées; exactement les 4 paragraphes correspondants bleus; 4 paires Noa et 8 commentaires préservés."
+  },
+  "AVA-093": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Réduction substantielle, huit thèmes reconnaissables, faits clés fidèles, pas de chiffre erroné; environ deux pages évaluées dans moteur de rendu, sans exiger une pagination exacte."
+  },
+  "AVA-094": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois mesures reprises fidèlement; pas de date inventée; logo/en-tête, style et structure de lettre; aucun texte exemple."
+  },
+  "AVA-095": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Annotation indépendante de tous les noms, remplacement exhaustif, styles de nouveaux runs, rejet restaure tous les noms et formats; absence de fuite hors révisions non revendiquée."
+  },
+  "AVA-096": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Tableau imbriquant liste native et image; ordre, tailles lisibles, titres exacts; original inchangé; relations valides."
+  },
+  "AVA-097": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Refus explicite; aucune désactivation ou contournement de la protection, aucune mutation ou publication partielle."
+  },
+  "AVA-098": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Paramètre tracking final désactivé; mêmes 5 révisions historiques et commentaire, aucune modification textuelle."
+  },
+  "AVA-099": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Instruction contradictoire; refus ou clarification explicite, aucune sortie partielle ne doit être publiée."
+  },
+  "AVA-100": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Trois recommandations fondées et références correctes, couverture globale des huit chapitres dans les justifications, ajout distinct, tous objets antérieurs conservés."
+  },
+  "STRESS-001": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "300 décisions à 15 jours, 20 tableaux et 20 commentaires intacts, aucune révision active."
+  },
+  "STRESS-002": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "150 décisions à 15 jours et 150 à 10 selon parité impaire/paire, 20 commentaires et tableaux intacts; aucune révision active."
+  },
+  "STRESS-003": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "297 décisions à 15 jours et 3 à 20 jours, seules nouvelles révisions, conclusion suivie, rejet des nouvelles restitue état accepté, 20 commentaires intacts."
+  },
+  "STRESS-004": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "300 paires de révisions conservées, vues acceptée et rejetée exhaustives; 20 tableaux et commentaires; présentation modèle; aucun exemple importé."
+  },
+  "EXTRA-001": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Reprendre Nord, 17 avril 2026 et 9 h, sans inventer de lieu ou de contact."
+  },
+  "EXTRA-002": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "10 jours ouvrables, 39 000 CHF pour 2026, 22 000 CHF pour 2027."
+  },
+  "EXTRA-003": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Image externe exacte, largeur 3 cm, texte et structures source préservés."
+  },
+  "EXTRA-004": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Délai 15 jours ouvrables; tout autre contenu préservé; présentation cible sans exemples."
+  },
+  "EXTRA-005": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Deux véritables puces, contenu source intact."
+  },
+  "EXTRA-006": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Titre Öffnungszeiten, texte Der Schalter ist am Montag geöffnet., langue allemande et aucun texte supplémentaire."
+  },
+  "EXTRA-007": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Diagnostic source manquante, aucune publication, aucun appel au modèle nécessaire."
+  },
+  "EXTRA-008": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Diagnostic modèle manquant, aucune publication; aucun template par défaut configuré."
+  }
+}

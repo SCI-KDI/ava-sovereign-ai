@@ -1,0 +1,16 @@
+{
+  "ui_language": "fr",
+  "llm_temperature": 0.2,
+  "llm_enable_thinking": false,
+  "llm_max_tokens": 30000,
+  "llm_timeout_seconds": 600,
+  "plan_context_max_utf8_bytes": 256000,
+  "semantic_context_max_utf8_bytes": 256000,
+  "max_plan_actions": 5000,
+  "v25_source_batch_chars": 100000,
+  "default_template_base64": "",
+  "process_uploaded_docx_for_rag": false,
+  "emit_file_event": true,
+  "display_generated_file": false,
+  "log_level": "DEBUG"
+}
