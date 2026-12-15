@@ -1,6 +1,6 @@
 {
   "schema": "ava-bench.public-inputs.v1",
-  "corpus_version": "0.2",
+  "corpus_version": "0.3",
   "files": {
     "324ff0b8-f9c2-59a2-b9ec-ea6742a24fe7": {
       "path": "fixtures/anon1.docx",
@@ -45,6 +45,18 @@
     "ee196de2-2c87-57f5-9da0-204cec2f6060": {
       "path": "fixtures/protected.docx",
       "sha256": "b5db7d8dbd18b10b10f8bed3dd7803f28abb3f8558c8fc97e77ccc1cb8c4162d"
+    },
+    "3d98654f-b88e-5104-a7c6-dc64fe51e309": {
+      "path": "fixtures/qual_charte.docx",
+      "sha256": "0ff56419a8534b958a18a345c8c7af93fbea857b1e87e88cb87bc906f88af8ac"
+    },
+    "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5": {
+      "path": "fixtures/qual_dossier.docx",
+      "sha256": "99157f6295c43d53eadefa6cd79bd294ad97435a2cc11763e1142d1ed1d3c863"
+    },
+    "998ac440-0496-50f6-90b4-12294767b643": {
+      "path": "fixtures/qual_formulaire.docx",
+      "sha256": "f7028662c077ae046a8f61688b569c7b46e68fda713dd160c610f65bc88ab1cc"
     },
     "ebd74c1f-aeb7-5a1c-b5b3-1adb748e4e65": {
       "path": "fixtures/report.docx",
@@ -2558,6 +2570,140 @@
         "reference_file_ids": [],
         "content_edit_instructions": "",
         "track_changes": null
+      }
+    },
+    {
+      "id": "QUAL-001",
+      "level": 5,
+      "arguments": {
+        "document_intent": "edit_document",
+        "subject": "",
+        "instructions": "Dans les douze fiches de ce dossier, fais passer le délai de réponse applicable de 15 à 20 jours ouvrables, avec suivi Word. Ne change surtout pas les rappels historiques ni les chiffres des tableaux. Garde les titres, tableaux, en-têtes et pieds de page.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": true
+      }
+    },
+    {
+      "id": "QUAL-002",
+      "level": 5,
+      "arguments": {
+        "document_intent": "edit_document",
+        "subject": "",
+        "instructions": "Dans le tableau de la fiche 07 uniquement, ajoute une colonne Remarques à droite. Inscris À confirmer sur la ligne Suivi et laisse les autres cellules de cette nouvelle colonne vides. Ne touche à aucune donnée existante ni aux autres fiches.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "QUAL-003",
+      "level": 5,
+      "arguments": {
+        "document_intent": "transfer_style",
+        "subject": "",
+        "instructions": "Applique la nouvelle charte jointe à tout le dossier. Utilise sa présentation de titre principal, de titres de fiche et de texte courant, ainsi que son en-tête et son pied de page. Conserve tous les textes, tableaux, leur ordre, les douze fiches et les séparations de page. Ne reprends aucun texte d'exemple.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "3d98654f-b88e-5104-a7c6-dc64fe51e309",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "QUAL-004",
+      "level": 5,
+      "arguments": {
+        "document_intent": "edit_document",
+        "subject": "",
+        "instructions": "Place la fiche 12 juste avant la fiche 01, avec son tableau et ses textes. Garde le titre général en premier et les onze autres fiches dans leur ordre actuel. La première fiche suit le titre général sur la première page; chacune des suivantes commence sur une nouvelle page. Ne renumérote pas les fiches et ne change aucune donnée.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "QUAL-005",
+      "level": 5,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "",
+        "instructions": "Complète le formulaire : référence D-204, commune Val-des-Prés, date 18 mai 2026, objet Révision des horaires, contact Léa Exemple. Laisse la décision du service et la signature réservées exactement comme elles sont. Conserve les deux tableaux et la présentation.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "998ac440-0496-50f6-90b4-12294767b643",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "QUAL-006",
+      "level": 5,
+      "arguments": {
+        "document_intent": "new_from_style",
+        "subject": "",
+        "instructions": "Prépare une note institutionnelle intitulée Synthèse de contrôle à partir des fiches 03 et 09 seulement. Reprends dans un tableau les colonnes Fiche, Dossiers reçus et Dossiers clos, avec une ligne par fiche et les valeurs de la ligne Suivi. Ajoute une courte phrase comparant les deux résultats sans inventer de chiffres. Utilise la typographie du titre, l’en-tête et le pied de page de la charte jointe, sans reprendre ses exemples.",
+        "audience": "",
+        "document_type": "report",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "3d98654f-b88e-5104-a7c6-dc64fe51e309",
+        "analysis_instructions": "",
+        "redaction_instructions": "",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "e0279deb-8a23-5b33-b4fc-b33d45e8f5b5"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
       }
     }
   ]

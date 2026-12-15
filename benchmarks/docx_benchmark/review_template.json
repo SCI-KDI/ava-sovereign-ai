@@ -670,5 +670,41 @@
     "reviewer": "",
     "evidence": "",
     "criteria": "Diagnostic modèle manquant, aucune publication; aucun template par défaut configuré."
+  },
+  "QUAL-001": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les 12 délais applicables changent dans la vue acceptée. Les rappels historiques restent à 15 jours. Le rejet restitue le texte initial. Les tableaux et le mobilier de page restent intacts."
+  },
+  "QUAL-002": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Une colonne supplémentaire dans le seul tableau 07, remarque dans la ligne Suivi, toutes les cellules existantes et le reste du dossier préservés."
+  },
+  "QUAL-003": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contenu exhaustif et ordre préservés, tableaux natifs identiques, séparation de pages préservée, identité et typographie effectives de la charte. Aucun exemple du modèle."
+  },
+  "QUAL-004": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Déplacement de la fiche complète, aucun doublon, titre général en tête, ordre 12 puis 01 à 11, tableaux et contenu intacts, séparation des fiches conservée."
+  },
+  "QUAL-005": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Les cinq champs sont remplis aux bons emplacements, cellules réservées, libellés et structure du formulaire intacts."
+  },
+  "QUAL-006": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Titre exact, tableau natif 3x3 aux chiffres exacts, comparaison factuelle, identité cible, aucun exemple de charte. Vérification humaine du sens de la phrase."
   }
 }

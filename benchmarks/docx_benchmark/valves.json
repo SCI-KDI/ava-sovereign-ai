@@ -12,5 +12,5 @@
   "process_uploaded_docx_for_rag": false,
   "emit_file_event": true,
   "display_generated_file": false,
-  "log_level": "DEBUG"
+  "log_level": "TRACE"
 }
