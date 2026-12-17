@@ -706,5 +706,65 @@
     "reviewer": "",
     "evidence": "",
     "criteria": "Titre exact, tableau natif 3x3 aux chiffres exacts, comparaison factuelle, identité cible, aucun exemple de charte. Vérification humaine du sens de la phrase."
+  },
+  "RW-001": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Identification ciblée — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-002": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contrôles de contenu de la couverture — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-003": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Choix multiples et matrices — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-004": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Contenu multiligne et tableaux — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-005": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Fiche complète avec instructions détaillées — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-006": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Fiche complète à partir de texte libre — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-007": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Fiche complète à partir d’un document — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-008": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Fiche complète à partir de trois documents — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-009": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Informations manquantes sans invention — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
+  },
+  "RW-010": {
+    "status": "PENDING",
+    "reviewer": "",
+    "evidence": "",
+    "criteria": "Quatre sources, rectification prioritaire et extension locale — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word."
   }
 }

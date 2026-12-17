@@ -13,13 +13,14 @@ NS={'w':W,'r':'http://schemas.openxmlformats.org/officeDocument/2006/relationshi
 def dump(path,obj): path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def name_to_file(name): return name if '.' in name else name+'.docx'
-def cases(stress=False, extra=False, qualification=False):
+def cases(stress=False, extra=False, qualification=False, realworld=False):
     rows=[]
     for src,prefix in [('cases.psv','AVA'), *([('extra.psv','EXTRA')] if extra else []), *([('stress.psv','STRESS')] if stress else []), *([('qualification.psv','QUAL')] if qualification else [])]:
         with (ROOT/src).open(encoding='utf8') as f:
             for i,r in enumerate(csv.DictReader(f,delimiter='|'),1):
                 assert None not in r and all(r.values()),(src,i,r)
                 r['id']=f'{prefix}-{i:03}';r['level']=int(r['level']);r['inputs']=[] if r['inputs']=='-' else [name_to_file(x) for x in r['inputs'].split(',')];r['auto']=[] if r['auto']=='-' else r['auto'].split(';');rows.append(r)
+    if realworld: rows.extend(json.loads((ROOT/'realworld_tasks.json').read_text(encoding='utf8')))
     return rows
 
 def read_doc(path):
@@ -123,7 +124,9 @@ def export(rows,fixtures,out):
         dest=out/r['id'];dest.mkdir(exist_ok=True)
         for f in r['inputs']:shutil.copyfile(fixtures/f,dest/f)
         # No intent label, oracle, expected operation or reference document in solver view.
-        dump(dest/'task.json',{'id':r['id'],'instruction':r['instruction'],'files':r['inputs'],'track_changes':{'true':True,'false':False,'inherit':None}[r['tracking']]})
+        task={'id':r['id'],'instruction':r['instruction'],'files':r['inputs'],'track_changes':{'true':True,'false':False,'inherit':None}[r['tracking']]}
+        if r['id'].startswith('RW-'):task.update(source_text=r.get('source_text',''),subject=r.get('subject',''),template=r['inputs'][0],references=r['inputs'][1:])
+        dump(dest/'task.json',task)
     print(f'{len(rows)} solver tasks exported to {out}')
 
 def evaluate(rows,fixtures,preds,review_path):
@@ -158,6 +161,9 @@ def evaluate(rows,fixtures,preds,review_path):
                 if cid.startswith('QUAL-'):
                     from qualification_checks import qualify
                     checks.extend(qualify(cid,fixtures,pred))
+                if cid.startswith('RW-'):
+                    from realworld_checks import qualify as qualify_realworld
+                    checks.extend(qualify_realworld(r,fixtures,pred))
                 exact=name_oracle(cid,fixtures,data)
                 if exact is not None:checks.append({'check':'exact accepted-view text against source spans','ok':exact})
                 if r['tracking']!='inherit':checks.append({'check':'final tracking setting','ok':track_on(data[1])==(r['tracking']=='true')})
@@ -174,7 +180,7 @@ def evaluate(rows,fixtures,preds,review_path):
     return {'expected':n,'counts':dict(counts),'strict_pass_rate':counts['PASS']/n,'positive_pass_rate':sum(r['status']=='PASS' for r in positive)/len(positive) if positive else None,'negative_pass_rate':sum(r['status']=='PASS' for r in negative)/len(negative) if negative else None,'by_level':{str(l):dict(Counter(r['status'] for r in results if r['level']==l)) for l in sorted({r['level'] for r in results})},'cases':results}
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument('command',choices=['validate','export','evaluate','manifest']);a.add_argument('--fixtures',type=Path,default=ROOT/'fixtures');a.add_argument('--out',type=Path);a.add_argument('--predictions',type=Path,default=ROOT/'predictions');a.add_argument('--reviews',type=Path);a.add_argument('--stress',action='store_true');a.add_argument('--extra',action='store_true');a.add_argument('--qualification',action='store_true');args=a.parse_args();rows=cases(args.stress,args.extra,args.qualification)
+    a=argparse.ArgumentParser();a.add_argument('command',choices=['validate','export','evaluate','manifest']);a.add_argument('--fixtures',type=Path,default=ROOT/'fixtures');a.add_argument('--out',type=Path);a.add_argument('--predictions',type=Path,default=ROOT/'predictions');a.add_argument('--reviews',type=Path);a.add_argument('--stress',action='store_true');a.add_argument('--extra',action='store_true');a.add_argument('--qualification',action='store_true');a.add_argument('--realworld',action='store_true');args=a.parse_args();rows=cases(args.stress,args.extra,args.qualification,args.realworld)
     if args.command=='manifest':dump(args.out or ROOT/'manifest.json',rows);return
     if args.command=='validate':
         docs=validate(rows,args.fixtures);print(f'{len(rows)} cases, {len(docs)} DOCX fixtures: input/package and rule syntax checks passed');return

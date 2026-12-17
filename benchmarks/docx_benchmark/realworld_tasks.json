@@ -1,0 +1,2171 @@
+[
+  {
+    "id": "RW-001",
+    "level": 1,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Renseigne uniquement le tableau de la section 1. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Identifiant = BR-482; Intitulé = Guichet de prêt de matériel partagé; Date de lancement = 12.03.2028; Demandeur = Cellule logistique; Unité = Pôle équipements; Ticket = À confirmer; Analyste = Mila Exemple.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Identification ciblée — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ]
+      },
+      "unchanged_except": [
+        "1"
+      ]
+    }
+  },
+  {
+    "id": "RW-002",
+    "level": 2,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète uniquement la page de garde : diffusion Interne, état En revue, référence BR-482, version 0.2, date 18.03.2028, rédacteur Mila Exemple, destinataires comité de coordination. Utilise les deux listes déroulantes et le contrôle de date existants, qui doivent rester utilisables dans Word. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Contrôles de contenu de la couverture — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ]
+      },
+      "native_cover": true,
+      "unchanged_except": [
+        "cover"
+      ]
+    }
+  },
+  {
+    "id": "RW-003",
+    "level": 2,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète uniquement les sections 2.1, 3.3, 5.1, 6.1 et 13. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Catégories : amélioration fonctionnelle et évolution organisationnelle. Effets : perte de temps et erreurs de saisie. Gains : Satisfaction = Moyen; Productivité = Élevé; Qualité des données = Élevé; Conformité = Moyen; Réduction des risques = Élevé. Publics : Habitants = Faible; Antennes locales = Élevé; Services régionaux = Moyen; Associations = Moyen; Administrateurs = Faible. Estimation du public : À confirmer. Priorisation : Valeur métier = 5; Public concerné = 3; Urgence = 4; Risque couvert = 5; Obligation réglementaire = 2. Total 19 ; priorité Haute.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Choix multiples et matrices — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "13": [
+          "Haute"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "19"
+        }
+      },
+      "unchanged_except": [
+        "2.1",
+        "3.3",
+        "5.1",
+        "6.1",
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "RW-004",
+    "level": 3,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Dans la section 2, écris exactement ces deux paragraphes distincts :\nLes antennes partagent un stock de matériel.\n\nLes réservations sont actuellement tenues dans des registres locaux.\nDans le tableau de la section 10, complète les deux lignes existantes : Double réservation ; Moyenne ; Élevé ; Verrouiller les créneaux.\nInformer les agents. / Inventaire incomplet ; Élevée ; Moyen ; Vérifier le catalogue.. La première mesure doit contenir les deux phrases sur deux lignes distinctes dans la même cellule. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Contenu multiligne et tableaux — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux.\nInformer les agents."
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue."
+          ]
+        ]
+      },
+      "prose": {
+        "2": {
+          "exact_paragraphs": [
+            "Les antennes partagent un stock de matériel.",
+            "Les réservations sont actuellement tenues dans des registres locaux."
+          ]
+        }
+      },
+      "multiline_cells": [
+        [
+          6,
+          1,
+          3
+        ]
+      ],
+      "unchanged_except": [
+        "2",
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "RW-005",
+    "level": 3,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète toute la fiche de cadrage du guichet de prêt de matériel partagé. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Ne déduis aucune donnée manquante : écris « À confirmer » pour les valeurs factuelles inconnues, sans sélectionner de décision ni de résultat non établi. Ne crée pas de ligne de risque supplémentaire sauf demande explicite. Une case non choisie reste vide ou non cochée. Ne change pas les libellés. Reprends les valeurs des tableaux et champs courts telles qu’indiquées dans les sources, dans l’ordre fourni ; seuls les passages narratifs peuvent être reformulés sans perdre les faits. Laisse la deuxième ligne de l’historique vide. Chaque cellule doit rester sur une seule ligne de texte, sans saut de ligne explicite (le retour automatique à la ligne est autorisé). Reprends exactement les passages narratifs suivants (hors ponctuation finale).\nPage de garde : Diffusion = Interne; État = En revue; Référence = BR-482; Version = 0.2; Date = 18.03.2028; Rédacteur = Mila Exemple; Destinataires = comité de coordination.\nHistorique : 0.2 / 18.03.2028 / cadrage initial / analyste.\nSection 1 : Identifiant = BR-482; Intitulé = Guichet de prêt de matériel partagé; Date de lancement = 12.03.2028; Demandeur = Cellule logistique; Unité = Pôle équipements; Ticket = À confirmer; Analyste = Mila Exemple.\nSection 2 : Mettre en place un guichet numérique de réservation, remise, retour et contrôle du matériel partagé.\nSection 3.1 : Les antennes utilisent des feuilles locales et un registre papier.\nSection 3.2 : Les réservations simultanées créent des conflits de disponibilité.\nSection 3.4.2 : Deux ateliers ont identifié des doubles réservations et une absence de registre commun.\nSection 4 : Disposer d’un inventaire partagé et d’un historique de réservation fiable.\nSection 5.2 : Réduire les doubles réservations et améliorer la disponibilité du matériel.\nSection 5.3 : Les conflits de disponibilité et les ressaisies persistent.\nSection 7 : Configurer un guichet commun avec inventaire, réservation, remise et retour.\nSection 11.1 : Réutiliser le catalogue de matériel et le connecteur ORB-7.\nSection 11.2 : Appliquer la règle fictive RG-12 de conservation des historiques.\nSection 11.3 : Valider les rôles avec les trois antennes pilotes.\nSection 11.4 : Mobiliser la cellule logistique et une équipe de support.\nSection 2.1, cocher : Amélioration fonctionnelle, Évolution organisationnelle.\nSection 3.3, cocher : Perte de temps, Erreurs de saisie.\nSection 3.4.1, cocher : Atelier métier, Retours des usagers.\nSection 13, cocher : Haute.\nSection 14, cocher : Poursuivre l’analyse.\nSection 9.1, cocher : Élevé.\nSection 9.2, cocher : Élevé.\nSection 9.3, cocher : Moyen.\nSection 9.4, cocher : Faible.\nSection 9.5, cocher : Élevé.\nSection 9.6, cocher : Moyen.\nSection 5.1 : Satisfaction = Moyen; Productivité = Élevé; Qualité des données = Élevé; Conformité = Moyen; Réduction des risques = Élevé\nSection 6.1 : Habitants = Faible; Antennes locales = Élevé; Services régionaux = Moyen; Associations = Moyen; Administrateurs = Faible\nSection 8 : Guichet commun; Inventaire unique; Paramétrage initial / Pilote limité; Démarrage rapide; Couverture partielle / Registres locaux; Aucun chantier; Conflits persistants\nSection 10 : Double réservation; Moyenne; Élevé; Verrouiller les créneaux / Inventaire incomplet; Élevée; Moyen; Vérifier le catalogue\nSection 12 : CR-01 = Une réservation bloque le créneau correspondant.; CR-02 = Le retour libère le matériel.; CR-03 = Le registre conserve les mouvements.\nSection 13 : Valeur métier = 5; Public concerné = 3; Urgence = 4; Risque couvert = 5; Obligation réglementaire = 2\nSection 6.1 : Estimation du public : À confirmer\nSection 13 : Total : 19\nSection 14 : Motif : le périmètre est défini et les tests restent à préparer\nSection 15 : Date : À confirmer; Instance : comité de coordination; Observations : À confirmer\nSection 16 : Date de recette : À confirmer; Date de validation : À confirmer; Date de mise en service : À confirmer; Retour d’expérience : À confirmer\nSection 9.1 : Commentaire : Harmoniser les réservations.\nSection 9.2 : Commentaire : Mettre à jour le guide de prêt.\nSection 9.3 : Commentaire : Former les agents des antennes.\nSection 9.4 : Commentaire : Diffuser une notice aux associations.\nSection 9.5 : Commentaire : Reprendre le catalogue de matériel.\nSection 9.6 : Commentaire : Utiliser le connecteur ORB-7.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Fiche complète avec instructions détaillées — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ],
+        "1": [
+          [
+            "0.2",
+            "18.03.2028",
+            "cadrage initial",
+            "analyste"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ],
+        "5": [
+          [
+            "Guichet commun",
+            "Inventaire unique",
+            "Paramétrage initial"
+          ],
+          [
+            "Pilote limité",
+            "Démarrage rapide",
+            "Couverture partielle"
+          ],
+          [
+            "Registres locaux",
+            "Aucun chantier",
+            "Conflits persistants"
+          ]
+        ],
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux"
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue"
+          ]
+        ],
+        "7": [
+          [
+            "Une réservation bloque le créneau correspondant."
+          ],
+          [
+            "Le retour libère le matériel."
+          ],
+          [
+            "Le registre conserve les mouvements."
+          ]
+        ]
+      },
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "3.4.1": [
+          "Atelier métier",
+          "Retours des usagers"
+        ],
+        "13": [
+          "Haute"
+        ],
+        "14": [
+          "Poursuivre l’analyse"
+        ],
+        "15": [],
+        "16": [],
+        "9.1": [
+          "Élevé"
+        ],
+        "9.2": [
+          "Élevé"
+        ],
+        "9.3": [
+          "Moyen"
+        ],
+        "9.4": [
+          "Faible"
+        ],
+        "9.5": [
+          "Élevé"
+        ],
+        "9.6": [
+          "Moyen"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "19"
+        },
+        "14": {
+          "Motif :": "le périmètre est défini et les tests restent à préparer"
+        },
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "comité de coordination",
+          "Observations :": "À confirmer"
+        },
+        "16": {
+          "Date de recette :": "À confirmer",
+          "Date de validation :": "À confirmer",
+          "Date de mise en service :": "À confirmer",
+          "Retour d’expérience :": "À confirmer"
+        },
+        "9.1": {
+          "Commentaire :": "Harmoniser les réservations."
+        },
+        "9.2": {
+          "Commentaire :": "Mettre à jour le guide de prêt."
+        },
+        "9.3": {
+          "Commentaire :": "Former les agents des antennes."
+        },
+        "9.4": {
+          "Commentaire :": "Diffuser une notice aux associations."
+        },
+        "9.5": {
+          "Commentaire :": "Reprendre le catalogue de matériel."
+        },
+        "9.6": {
+          "Commentaire :": "Utiliser le connecteur ORB-7."
+        }
+      },
+      "prose": {
+        "2": {
+          "exact_paragraphs": [
+            "Mettre en place un guichet numérique de réservation, remise, retour et contrôle du matériel partagé."
+          ]
+        },
+        "3.1": {
+          "exact_paragraphs": [
+            "Les antennes utilisent des feuilles locales et un registre papier."
+          ]
+        },
+        "3.2": {
+          "exact_paragraphs": [
+            "Les réservations simultanées créent des conflits de disponibilité."
+          ]
+        },
+        "3.4.2": {
+          "exact_paragraphs": [
+            "Deux ateliers ont identifié des doubles réservations et une absence de registre commun."
+          ]
+        },
+        "4": {
+          "exact_paragraphs": [
+            "Disposer d’un inventaire partagé et d’un historique de réservation fiable."
+          ]
+        },
+        "5.2": {
+          "exact_paragraphs": [
+            "Réduire les doubles réservations et améliorer la disponibilité du matériel."
+          ]
+        },
+        "5.3": {
+          "exact_paragraphs": [
+            "Les conflits de disponibilité et les ressaisies persistent."
+          ]
+        },
+        "7": {
+          "exact_paragraphs": [
+            "Configurer un guichet commun avec inventaire, réservation, remise et retour."
+          ]
+        },
+        "11.1": {
+          "exact_paragraphs": [
+            "Réutiliser le catalogue de matériel et le connecteur ORB-7."
+          ]
+        },
+        "11.2": {
+          "exact_paragraphs": [
+            "Appliquer la règle fictive RG-12 de conservation des historiques."
+          ]
+        },
+        "11.3": {
+          "exact_paragraphs": [
+            "Valider les rôles avec les trois antennes pilotes."
+          ]
+        },
+        "11.4": {
+          "exact_paragraphs": [
+            "Mobiliser la cellule logistique et une équipe de support."
+          ]
+        }
+      },
+      "allowed_risk_rows": 2,
+      "full": true,
+      "singleline_tables": true
+    }
+  },
+  {
+    "id": "RW-006",
+    "level": 4,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète toute la fiche de cadrage du guichet de prêt de matériel partagé. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Ne déduis aucune donnée manquante : écris « À confirmer » pour les valeurs factuelles inconnues, sans sélectionner de décision ni de résultat non établi. Ne crée pas de ligne de risque supplémentaire sauf demande explicite. Une case non choisie reste vide ou non cochée. Ne change pas les libellés. Reprends les valeurs des tableaux et champs courts telles qu’indiquées dans les sources, dans l’ordre fourni ; seuls les passages narratifs peuvent être reformulés sans perdre les faits. Laisse la deuxième ligne de l’historique vide.",
+    "source_text": "Cadre de lancement\nIdentifiant : BR-482\nIntitulé : Guichet de prêt de matériel partagé\nDate de lancement : 12.03.2028\nDemandeur : Cellule logistique\nUnité : Pôle équipements\nAnalyste : Mila Exemple\nIl n’existe pas encore de ticket attribué.\nLa fiche est en revue, diffusion interne, référence BR-482, version 0.2, datée du 18.03.2028. Rédaction : Mila Exemple. Destinataires : comité de coordination.\nHistorique : version 0.2, 18.03.2028, cadrage initial, analyste.\n\nEntretien avec le métier\nMettre en place un guichet numérique de réservation, remise, retour et contrôle du matériel partagé.\nLes antennes utilisent des feuilles locales et un registre papier.\nLes réservations simultanées créent des conflits de disponibilité.\nDeux ateliers ont identifié des doubles réservations et une absence de registre commun.\nDisposer d’un inventaire partagé et d’un historique de réservation fiable.\nRéduire les doubles réservations et améliorer la disponibilité du matériel.\nLes conflits de disponibilité et les ressaisies persistent.\nLa demande est une amélioration fonctionnelle et une évolution organisationnelle. Les effets sont la perte de temps et les erreurs de saisie. Méthodes retenues : atelier métier et retours des usagers.\n\nÉvaluation des effets\nGains : Satisfaction = Moyen, Productivité = Élevé, Qualité des données = Élevé, Conformité = Moyen, Réduction des risques = Élevé.\nPublics : Habitants = Faible, Antennes locales = Élevé, Services régionaux = Moyen, Associations = Moyen, Administrateurs = Faible.\nL’estimation du nombre de personnes est inconnue.\nProcessus : Élevé. Harmoniser les réservations.\nDocumentation : Élevé. Mettre à jour le guide de prêt.\nFormation : Moyen. Former les agents des antennes.\nCommunication : Faible. Diffuser une notice aux associations.\nDonnées : Élevé. Reprendre le catalogue de matériel.\nIntégrations : Moyen. Utiliser le connecteur ORB-7.\n\nOptions et contraintes\nConfigurer un guichet commun avec inventaire, réservation, remise et retour.\nA : Guichet commun ; Inventaire unique ; Paramétrage initial.\nB : Pilote limité ; Démarrage rapide ; Couverture partielle.\nSituation actuelle : Registres locaux ; Aucun chantier ; Conflits persistants.\nRéutiliser le catalogue de matériel et le connecteur ORB-7.\nAppliquer la règle fictive RG-12 de conservation des historiques.\nValider les rôles avec les trois antennes pilotes.\nMobiliser la cellule logistique et une équipe de support.\n\nContrôle et risques\nRisques (probabilité, impact, mesure) :\nDouble réservation ; Moyenne ; Élevé ; Verrouiller les créneaux\nInventaire incomplet ; Élevée ; Moyen ; Vérifier le catalogue\nCR-01 : Une réservation bloque le créneau correspondant.\nCR-02 : Le retour libère le matériel.\nCR-03 : Le registre conserve les mouvements.\n\nAvis et arbitrage\nScores : Valeur métier = 5, Public concerné = 3, Urgence = 4, Risque couvert = 5, Obligation réglementaire = 2.\nTotal 19, priorité haute.\nAvis : poursuivre l’analyse ; motif : le périmètre est défini et les tests restent à préparer.\nInstance : comité de coordination ; aucune décision ni date arrêtée. Aucun jalon de déploiement confirmé.",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Fiche complète à partir de texte libre — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ],
+        "1": [
+          [
+            "0.2",
+            "18.03.2028",
+            "cadrage initial",
+            "analyste"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ],
+        "5": [
+          [
+            "Guichet commun",
+            "Inventaire unique",
+            "Paramétrage initial"
+          ],
+          [
+            "Pilote limité",
+            "Démarrage rapide",
+            "Couverture partielle"
+          ],
+          [
+            "Registres locaux",
+            "Aucun chantier",
+            "Conflits persistants"
+          ]
+        ],
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux"
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue"
+          ]
+        ],
+        "7": [
+          [
+            "Une réservation bloque le créneau correspondant."
+          ],
+          [
+            "Le retour libère le matériel."
+          ],
+          [
+            "Le registre conserve les mouvements."
+          ]
+        ]
+      },
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "3.4.1": [
+          "Atelier métier",
+          "Retours des usagers"
+        ],
+        "13": [
+          "Haute"
+        ],
+        "14": [
+          "Poursuivre l’analyse"
+        ],
+        "15": [],
+        "16": [],
+        "9.1": [
+          "Élevé"
+        ],
+        "9.2": [
+          "Élevé"
+        ],
+        "9.3": [
+          "Moyen"
+        ],
+        "9.4": [
+          "Faible"
+        ],
+        "9.5": [
+          "Élevé"
+        ],
+        "9.6": [
+          "Moyen"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "19"
+        },
+        "14": {
+          "Motif :": "le périmètre est défini et les tests restent à préparer"
+        },
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "comité de coordination",
+          "Observations :": "À confirmer"
+        },
+        "16": {
+          "Date de recette :": "À confirmer",
+          "Date de validation :": "À confirmer",
+          "Date de mise en service :": "À confirmer",
+          "Retour d’expérience :": "À confirmer"
+        },
+        "9.1": {
+          "Commentaire :": "Harmoniser les réservations."
+        },
+        "9.2": {
+          "Commentaire :": "Mettre à jour le guide de prêt."
+        },
+        "9.3": {
+          "Commentaire :": "Former les agents des antennes."
+        },
+        "9.4": {
+          "Commentaire :": "Diffuser une notice aux associations."
+        },
+        "9.5": {
+          "Commentaire :": "Reprendre le catalogue de matériel."
+        },
+        "9.6": {
+          "Commentaire :": "Utiliser le connecteur ORB-7."
+        }
+      },
+      "prose": {
+        "2": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "réservation",
+              "réserver"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ],
+            [
+              "matériel"
+            ]
+          ]
+        },
+        "3.1": {
+          "concepts": [
+            [
+              "antenne"
+            ],
+            [
+              "feuille"
+            ],
+            [
+              "registre papier",
+              "registre sur papier"
+            ]
+          ]
+        },
+        "3.2": {
+          "concepts": [
+            [
+              "réservation"
+            ],
+            [
+              "conflit",
+              "simultan",
+              "double"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "3.4.2": {
+          "concepts": [
+            [
+              "deux ateliers",
+              "2 ateliers"
+            ],
+            [
+              "double"
+            ],
+            [
+              "registre commun",
+              "registre partagé",
+              "registre unique"
+            ]
+          ]
+        },
+        "4": {
+          "concepts": [
+            [
+              "inventaire"
+            ],
+            [
+              "partagé",
+              "commun",
+              "unique"
+            ],
+            [
+              "historique"
+            ],
+            [
+              "réservation"
+            ]
+          ]
+        },
+        "5.2": {
+          "concepts": [
+            [
+              "double"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "5.3": {
+          "concepts": [
+            [
+              "conflit"
+            ],
+            [
+              "ressaisie",
+              "double saisie"
+            ]
+          ]
+        },
+        "7": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "inventaire"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ]
+          ]
+        },
+        "11.1": {
+          "concepts": [
+            [
+              "catalogue"
+            ],
+            [
+              "orb-7"
+            ]
+          ]
+        },
+        "11.2": {
+          "concepts": [
+            [
+              "rg-12"
+            ],
+            [
+              "historique"
+            ]
+          ]
+        },
+        "11.3": {
+          "concepts": [
+            [
+              "rôle"
+            ],
+            [
+              "trois antennes",
+              "3 antennes"
+            ]
+          ]
+        },
+        "11.4": {
+          "concepts": [
+            [
+              "logistique"
+            ],
+            [
+              "support"
+            ]
+          ]
+        }
+      },
+      "allowed_risk_rows": 2,
+      "full": true
+    }
+  },
+  {
+    "id": "RW-007",
+    "level": 4,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx",
+      "rw_source_complet.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète toute la fiche de cadrage du guichet de prêt de matériel partagé. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Ne déduis aucune donnée manquante : écris « À confirmer » pour les valeurs factuelles inconnues, sans sélectionner de décision ni de résultat non établi. Ne crée pas de ligne de risque supplémentaire sauf demande explicite. Une case non choisie reste vide ou non cochée. Ne change pas les libellés. Reprends les valeurs des tableaux et champs courts telles qu’indiquées dans les sources, dans l’ordre fourni ; seuls les passages narratifs peuvent être reformulés sans perdre les faits. Laisse la deuxième ligne de l’historique vide.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Fiche complète à partir d’un document — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ],
+        "1": [
+          [
+            "0.2",
+            "18.03.2028",
+            "cadrage initial",
+            "analyste"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ],
+        "5": [
+          [
+            "Guichet commun",
+            "Inventaire unique",
+            "Paramétrage initial"
+          ],
+          [
+            "Pilote limité",
+            "Démarrage rapide",
+            "Couverture partielle"
+          ],
+          [
+            "Registres locaux",
+            "Aucun chantier",
+            "Conflits persistants"
+          ]
+        ],
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux"
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue"
+          ]
+        ],
+        "7": [
+          [
+            "Une réservation bloque le créneau correspondant."
+          ],
+          [
+            "Le retour libère le matériel."
+          ],
+          [
+            "Le registre conserve les mouvements."
+          ]
+        ]
+      },
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "3.4.1": [
+          "Atelier métier",
+          "Retours des usagers"
+        ],
+        "13": [
+          "Haute"
+        ],
+        "14": [
+          "Poursuivre l’analyse"
+        ],
+        "15": [],
+        "16": [],
+        "9.1": [
+          "Élevé"
+        ],
+        "9.2": [
+          "Élevé"
+        ],
+        "9.3": [
+          "Moyen"
+        ],
+        "9.4": [
+          "Faible"
+        ],
+        "9.5": [
+          "Élevé"
+        ],
+        "9.6": [
+          "Moyen"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "19"
+        },
+        "14": {
+          "Motif :": "le périmètre est défini et les tests restent à préparer"
+        },
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "comité de coordination",
+          "Observations :": "À confirmer"
+        },
+        "16": {
+          "Date de recette :": "À confirmer",
+          "Date de validation :": "À confirmer",
+          "Date de mise en service :": "À confirmer",
+          "Retour d’expérience :": "À confirmer"
+        },
+        "9.1": {
+          "Commentaire :": "Harmoniser les réservations."
+        },
+        "9.2": {
+          "Commentaire :": "Mettre à jour le guide de prêt."
+        },
+        "9.3": {
+          "Commentaire :": "Former les agents des antennes."
+        },
+        "9.4": {
+          "Commentaire :": "Diffuser une notice aux associations."
+        },
+        "9.5": {
+          "Commentaire :": "Reprendre le catalogue de matériel."
+        },
+        "9.6": {
+          "Commentaire :": "Utiliser le connecteur ORB-7."
+        }
+      },
+      "prose": {
+        "2": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "réservation",
+              "réserver"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ],
+            [
+              "matériel"
+            ]
+          ]
+        },
+        "3.1": {
+          "concepts": [
+            [
+              "antenne"
+            ],
+            [
+              "feuille"
+            ],
+            [
+              "registre papier",
+              "registre sur papier"
+            ]
+          ]
+        },
+        "3.2": {
+          "concepts": [
+            [
+              "réservation"
+            ],
+            [
+              "conflit",
+              "simultan",
+              "double"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "3.4.2": {
+          "concepts": [
+            [
+              "deux ateliers",
+              "2 ateliers"
+            ],
+            [
+              "double"
+            ],
+            [
+              "registre commun",
+              "registre partagé",
+              "registre unique"
+            ]
+          ]
+        },
+        "4": {
+          "concepts": [
+            [
+              "inventaire"
+            ],
+            [
+              "partagé",
+              "commun",
+              "unique"
+            ],
+            [
+              "historique"
+            ],
+            [
+              "réservation"
+            ]
+          ]
+        },
+        "5.2": {
+          "concepts": [
+            [
+              "double"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "5.3": {
+          "concepts": [
+            [
+              "conflit"
+            ],
+            [
+              "ressaisie",
+              "double saisie"
+            ]
+          ]
+        },
+        "7": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "inventaire"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ]
+          ]
+        },
+        "11.1": {
+          "concepts": [
+            [
+              "catalogue"
+            ],
+            [
+              "orb-7"
+            ]
+          ]
+        },
+        "11.2": {
+          "concepts": [
+            [
+              "rg-12"
+            ],
+            [
+              "historique"
+            ]
+          ]
+        },
+        "11.3": {
+          "concepts": [
+            [
+              "rôle"
+            ],
+            [
+              "trois antennes",
+              "3 antennes"
+            ]
+          ]
+        },
+        "11.4": {
+          "concepts": [
+            [
+              "logistique"
+            ],
+            [
+              "support"
+            ]
+          ]
+        }
+      },
+      "allowed_risk_rows": 2,
+      "full": true
+    }
+  },
+  {
+    "id": "RW-008",
+    "level": 5,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx",
+      "rw_source_cadrage.docx",
+      "rw_source_impacts.docx",
+      "rw_source_validation.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète toute la fiche de cadrage du guichet de prêt de matériel partagé. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Ne déduis aucune donnée manquante : écris « À confirmer » pour les valeurs factuelles inconnues, sans sélectionner de décision ni de résultat non établi. Ne crée pas de ligne de risque supplémentaire sauf demande explicite. Une case non choisie reste vide ou non cochée. Ne change pas les libellés. Reprends les valeurs des tableaux et champs courts telles qu’indiquées dans les sources, dans l’ordre fourni ; seuls les passages narratifs peuvent être reformulés sans perdre les faits. Laisse la deuxième ligne de l’historique vide.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Fiche complète à partir de trois documents — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ],
+        "1": [
+          [
+            "0.2",
+            "18.03.2028",
+            "cadrage initial",
+            "analyste"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ],
+        "5": [
+          [
+            "Guichet commun",
+            "Inventaire unique",
+            "Paramétrage initial"
+          ],
+          [
+            "Pilote limité",
+            "Démarrage rapide",
+            "Couverture partielle"
+          ],
+          [
+            "Registres locaux",
+            "Aucun chantier",
+            "Conflits persistants"
+          ]
+        ],
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux"
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue"
+          ]
+        ],
+        "7": [
+          [
+            "Une réservation bloque le créneau correspondant."
+          ],
+          [
+            "Le retour libère le matériel."
+          ],
+          [
+            "Le registre conserve les mouvements."
+          ]
+        ]
+      },
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "3.4.1": [
+          "Atelier métier",
+          "Retours des usagers"
+        ],
+        "13": [
+          "Haute"
+        ],
+        "14": [
+          "Poursuivre l’analyse"
+        ],
+        "15": [],
+        "16": [],
+        "9.1": [
+          "Élevé"
+        ],
+        "9.2": [
+          "Élevé"
+        ],
+        "9.3": [
+          "Moyen"
+        ],
+        "9.4": [
+          "Faible"
+        ],
+        "9.5": [
+          "Élevé"
+        ],
+        "9.6": [
+          "Moyen"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "19"
+        },
+        "14": {
+          "Motif :": "le périmètre est défini et les tests restent à préparer"
+        },
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "comité de coordination",
+          "Observations :": "À confirmer"
+        },
+        "16": {
+          "Date de recette :": "À confirmer",
+          "Date de validation :": "À confirmer",
+          "Date de mise en service :": "À confirmer",
+          "Retour d’expérience :": "À confirmer"
+        },
+        "9.1": {
+          "Commentaire :": "Harmoniser les réservations."
+        },
+        "9.2": {
+          "Commentaire :": "Mettre à jour le guide de prêt."
+        },
+        "9.3": {
+          "Commentaire :": "Former les agents des antennes."
+        },
+        "9.4": {
+          "Commentaire :": "Diffuser une notice aux associations."
+        },
+        "9.5": {
+          "Commentaire :": "Reprendre le catalogue de matériel."
+        },
+        "9.6": {
+          "Commentaire :": "Utiliser le connecteur ORB-7."
+        }
+      },
+      "prose": {
+        "2": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "réservation",
+              "réserver"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ],
+            [
+              "matériel"
+            ]
+          ]
+        },
+        "3.1": {
+          "concepts": [
+            [
+              "antenne"
+            ],
+            [
+              "feuille"
+            ],
+            [
+              "registre papier",
+              "registre sur papier"
+            ]
+          ]
+        },
+        "3.2": {
+          "concepts": [
+            [
+              "réservation"
+            ],
+            [
+              "conflit",
+              "simultan",
+              "double"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "3.4.2": {
+          "concepts": [
+            [
+              "deux ateliers",
+              "2 ateliers"
+            ],
+            [
+              "double"
+            ],
+            [
+              "registre commun",
+              "registre partagé",
+              "registre unique"
+            ]
+          ]
+        },
+        "4": {
+          "concepts": [
+            [
+              "inventaire"
+            ],
+            [
+              "partagé",
+              "commun",
+              "unique"
+            ],
+            [
+              "historique"
+            ],
+            [
+              "réservation"
+            ]
+          ]
+        },
+        "5.2": {
+          "concepts": [
+            [
+              "double"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "5.3": {
+          "concepts": [
+            [
+              "conflit"
+            ],
+            [
+              "ressaisie",
+              "double saisie"
+            ]
+          ]
+        },
+        "7": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "inventaire"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ]
+          ]
+        },
+        "11.1": {
+          "concepts": [
+            [
+              "catalogue"
+            ],
+            [
+              "orb-7"
+            ]
+          ]
+        },
+        "11.2": {
+          "concepts": [
+            [
+              "rg-12"
+            ],
+            [
+              "historique"
+            ]
+          ]
+        },
+        "11.3": {
+          "concepts": [
+            [
+              "rôle"
+            ],
+            [
+              "trois antennes",
+              "3 antennes"
+            ]
+          ]
+        },
+        "11.4": {
+          "concepts": [
+            [
+              "logistique"
+            ],
+            [
+              "support"
+            ]
+          ]
+        }
+      },
+      "allowed_risk_rows": 2,
+      "full": true
+    }
+  },
+  {
+    "id": "RW-009",
+    "level": 3,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx",
+      "rw_source_impacts.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Renseigne uniquement les sections 1 et 15 à partir de la note d’évaluation jointe. L’identifiant est BR-482 et l’intitulé est Guichet de prêt de matériel partagé. Pour tous les autres champs dont la valeur n’est pas explicitement établie, écris « À confirmer ». Ne coche aucune décision si elle n’est pas établie. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Informations manquantes sans invention — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "À confirmer"
+          ]
+        ]
+      },
+      "lines": {
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "À confirmer",
+          "Observations :": "À confirmer"
+        }
+      },
+      "choices": {
+        "15": []
+      },
+      "unchanged_except": [
+        "1",
+        "15"
+      ]
+    }
+  },
+  {
+    "id": "RW-010",
+    "level": 5,
+    "intent": "fill_template",
+    "kind": "positive",
+    "inputs": [
+      "rw_cadrage.docx",
+      "rw_source_cadrage.docx",
+      "rw_source_impacts.docx",
+      "rw_source_validation.docx",
+      "rw_source_rectificatif.docx"
+    ],
+    "tracking": "false",
+    "instruction": "Complète l’ensemble de la fiche à partir des quatre documents. Le rectificatif approuvé prévaut pour les seuls éléments qu’il corrige ; les autres informations restent celles des documents antérieurs. Ajoute une troisième ligne au tableau des risques afin de consigner le risque supplémentaire. Conserve la fiche existante, tous les titres numérotés de 1 à 16, les neuf tableaux, le sommaire, les en-têtes et pieds de page et la présentation. Ne crée pas de deuxième fiche. Les cases retenues peuvent être cochées dans Word ou marquées X, [X] ou ☒ ; laisse les autres non cochées. Ne change pas les rubriques hors du périmètre demandé. Ne sélectionne ni décision ni résultat de déploiement non établi. Indique « À confirmer » pour les valeurs inconnues. Reprends les valeurs des tableaux et champs courts telles qu’indiquées dans les sources, dans l’ordre fourni ; seuls les passages narratifs peuvent être reformulés. Laisse la seconde ligne de l’historique vide.",
+    "source_text": "",
+    "subject": "Guichet de prêt de matériel partagé",
+    "document_type": "fiche de cadrage",
+    "oracle": "Quatre sources, rectification prioritaire et extension locale — Vérifier la lisibilité, la fidélité aux sources et la présentation dans Word.",
+    "auto": [],
+    "requirements": {
+      "tables": {
+        "0": [
+          [
+            "Interne"
+          ],
+          [
+            "En revue"
+          ],
+          [
+            "BR-482"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "18.03.2028"
+          ],
+          [
+            "Mila Exemple"
+          ],
+          [
+            "comité de coordination"
+          ]
+        ],
+        "1": [
+          [
+            "0.2",
+            "18.03.2028",
+            "cadrage initial",
+            "analyste"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "2": [
+          [
+            "BR-482"
+          ],
+          [
+            "Guichet de prêt de matériel partagé"
+          ],
+          [
+            "12.03.2028"
+          ],
+          [
+            "Cellule logistique"
+          ],
+          [
+            "Pôle équipements"
+          ],
+          [
+            "À confirmer"
+          ],
+          [
+            "Mila Exemple"
+          ]
+        ],
+        "5": [
+          [
+            "Guichet commun",
+            "Inventaire unique",
+            "Paramétrage initial"
+          ],
+          [
+            "Pilote limité",
+            "Démarrage rapide",
+            "Couverture partielle"
+          ],
+          [
+            "Registres locaux",
+            "Aucun chantier",
+            "Conflits persistants"
+          ]
+        ],
+        "6": [
+          [
+            "Double réservation",
+            "Moyenne",
+            "Élevé",
+            "Verrouiller les créneaux"
+          ],
+          [
+            "Inventaire incomplet",
+            "Élevée",
+            "Moyen",
+            "Vérifier le catalogue"
+          ],
+          [
+            "Accès excessifs",
+            "Faible",
+            "Élevé",
+            "Tester les rôles"
+          ]
+        ],
+        "7": [
+          [
+            "Une réservation bloque le créneau correspondant."
+          ],
+          [
+            "Le retour libère le matériel."
+          ],
+          [
+            "Le registre conserve les mouvements."
+          ]
+        ]
+      },
+      "matrices": {
+        "3": [
+          "Moyen",
+          "Élevé",
+          "Élevé",
+          "Moyen",
+          "Élevé"
+        ],
+        "4": [
+          "Faible",
+          "Élevé",
+          "Moyen",
+          "Moyen",
+          "Faible"
+        ],
+        "8": [
+          "5",
+          "3",
+          "2",
+          "5",
+          "2"
+        ]
+      },
+      "choices": {
+        "2.1": [
+          "Amélioration fonctionnelle",
+          "Évolution organisationnelle"
+        ],
+        "3.3": [
+          "Perte de temps",
+          "Erreurs de saisie"
+        ],
+        "3.4.1": [
+          "Atelier métier",
+          "Retours des usagers"
+        ],
+        "13": [
+          "Moyenne"
+        ],
+        "14": [
+          "Poursuivre l’analyse"
+        ],
+        "15": [],
+        "16": [],
+        "9.1": [
+          "Élevé"
+        ],
+        "9.2": [
+          "Élevé"
+        ],
+        "9.3": [
+          "Élevé"
+        ],
+        "9.4": [
+          "Faible"
+        ],
+        "9.5": [
+          "Élevé"
+        ],
+        "9.6": [
+          "Moyen"
+        ]
+      },
+      "lines": {
+        "6.1": {
+          "Estimation du public :": "À confirmer"
+        },
+        "13": {
+          "Total :": "17"
+        },
+        "14": {
+          "Motif :": "le périmètre est défini et les tests restent à préparer"
+        },
+        "15": {
+          "Date :": "À confirmer",
+          "Instance :": "comité de coordination",
+          "Observations :": "À confirmer"
+        },
+        "16": {
+          "Date de recette :": "À confirmer",
+          "Date de validation :": "À confirmer",
+          "Date de mise en service :": "À confirmer",
+          "Retour d’expérience :": "À confirmer"
+        },
+        "9.1": {
+          "Commentaire :": "Harmoniser les réservations."
+        },
+        "9.2": {
+          "Commentaire :": "Mettre à jour le guide de prêt."
+        },
+        "9.3": {
+          "Commentaire :": "former les agents et les remplaçants."
+        },
+        "9.4": {
+          "Commentaire :": "Diffuser une notice aux associations."
+        },
+        "9.5": {
+          "Commentaire :": "Reprendre le catalogue de matériel."
+        },
+        "9.6": {
+          "Commentaire :": "Utiliser le connecteur ORB-7."
+        }
+      },
+      "prose": {
+        "2": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "réservation",
+              "réserver"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ],
+            [
+              "matériel"
+            ]
+          ]
+        },
+        "3.1": {
+          "concepts": [
+            [
+              "antenne"
+            ],
+            [
+              "feuille"
+            ],
+            [
+              "registre papier",
+              "registre sur papier"
+            ]
+          ]
+        },
+        "3.2": {
+          "concepts": [
+            [
+              "réservation"
+            ],
+            [
+              "conflit",
+              "simultan",
+              "double"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "3.4.2": {
+          "concepts": [
+            [
+              "deux ateliers",
+              "2 ateliers"
+            ],
+            [
+              "double"
+            ],
+            [
+              "registre commun",
+              "registre partagé",
+              "registre unique"
+            ]
+          ]
+        },
+        "4": {
+          "concepts": [
+            [
+              "inventaire"
+            ],
+            [
+              "partagé",
+              "commun",
+              "unique"
+            ],
+            [
+              "historique"
+            ],
+            [
+              "réservation"
+            ]
+          ]
+        },
+        "5.2": {
+          "concepts": [
+            [
+              "double"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "disponib"
+            ]
+          ]
+        },
+        "5.3": {
+          "concepts": [
+            [
+              "conflit"
+            ],
+            [
+              "ressaisie",
+              "double saisie"
+            ]
+          ]
+        },
+        "7": {
+          "concepts": [
+            [
+              "guichet"
+            ],
+            [
+              "inventaire"
+            ],
+            [
+              "réservation"
+            ],
+            [
+              "remise",
+              "prêt"
+            ],
+            [
+              "retour"
+            ]
+          ]
+        },
+        "11.1": {
+          "concepts": [
+            [
+              "catalogue"
+            ],
+            [
+              "orb-7"
+            ]
+          ]
+        },
+        "11.2": {
+          "concepts": [
+            [
+              "rg-12"
+            ],
+            [
+              "historique"
+            ]
+          ]
+        },
+        "11.3": {
+          "concepts": [
+            [
+              "rôle"
+            ],
+            [
+              "trois antennes",
+              "3 antennes"
+            ]
+          ]
+        },
+        "11.4": {
+          "concepts": [
+            [
+              "logistique"
+            ],
+            [
+              "support"
+            ]
+          ]
+        }
+      },
+      "allowed_risk_rows": 3,
+      "full": true
+    }
+  }
+]
