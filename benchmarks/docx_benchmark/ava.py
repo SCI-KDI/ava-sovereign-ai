@@ -1,7 +1,7 @@
 """
 title: Générateur Word / Word Generator
 author: Etat du Valais, Service Cantonal de l'Informatique / sci-ia@admin.vs.ch
-version: 6.0.0
+version: 6.1.0-alpha.2
 requirements: aiohttp, pydantic, python-docx>=1.2.0
 
 description: >
@@ -107,7 +107,7 @@ der Benutzerin oder dem Benutzer bereitgestellt.
 
 from __future__ import annotations
 
-# AVA 6.0.0 - ARCHITECTURE MAP
+# AVA 6.1.0-alpha.2 - ARCHITECTURE MAP
 # 0 Orchestration | 1 Understanding | 2 Planning and compilation | 3 Transformation
 # C Context (cross-cutting) | O Observability (cross-cutting)
 # Definitions are grouped by ownership; shared immutable contracts initialize first.
@@ -142,6 +142,7 @@ from __future__ import annotations
 # MODULE 0.A.0 - Shared imports and ordered contracts
 import json, hashlib, re, copy, unicodedata
 from dataclasses import dataclass, field
+from types import MappingProxyType as _MappingProxyType
 from typing import Any, Optional
 from contextvars import ContextVar as _LimitContextVar
 import io, os, re, copy, itertools, hashlib, zipfile, posixpath, unicodedata
@@ -197,9 +198,9 @@ _LIMITS_CURRENT = _LimitContextVar("ava_request_limits", default=None)
 # Only actions listed here can enter the executor.
 OPERATION_CATALOG = {
     "fill": {
-        "target": "paragraph|cell",
+        "target": "paragraph|cell|content_control",
         "required": ("target", "text"),
-        "effect": "Replace a placeholder/value in an existing editable slot, preserving its surrounding structure.",
+        "effect": "Fill an editable value, preserving its surrounding structure. For content_control use exact CC ID and text: true/false for checkbox, exact option for choice, ISO date or declared date format for date. For an explicit textual field, optional field_value is the exact existing value after its label.",
     },
     "replace": {
         "target": "paragraph|cell",
@@ -886,7 +887,7 @@ MAX_PLAN_ATTEMPTS = 3  # initial attempt + two error-informed corrections
 MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
-VERSION = "6.0.0"
+VERSION = "6.1.0-alpha.2"
 
 
 _P_CURRENT = _PContextVar("ava_progress", default=None)
@@ -1289,7 +1290,7 @@ _LOCAL_TRACKED = _REVIEW_TEXT_OPS | _LOCAL_NEW | _REVISION_RESOLVE | {'format','
 
 
 _LOCAL_OPTIONAL_FIELDS = {
-    'fill': {'source','source_quote','_fill_append_after_label'}, 'replace': {'source','source_quote'},
+    'fill': {'source','source_quote','_fill_append_after_label','field_value'}, 'replace': {'source','source_quote'},
     'copy': {'source_quote','text'}, 'compose': {'scope'},
     'format_list': {'level','start','strip_literal_marker'},
     'copy_image': {'position','alignment'}, 'move_image': {'options'},
@@ -1299,6 +1300,61 @@ _LOCAL_OPTIONAL_FIELDS = {
     'format_span': {'occurrence','paragraph_index'}, 'format_spans': {'paragraph_index'},
     'format_characters': {'paragraph_index'}, 'format_paragraph': {'paragraph_index'},
 }
+
+
+# Alpha.1: single typed, immutable view of the existing operation declarations.
+# Descriptions are observations of implemented support, never authorization.
+# Native preflight and postconditions remain authoritative.
+@dataclass(frozen=True)
+class _OperationContract:
+    name: str
+    target: str
+    required: Tuple[str, ...]
+    effect: str
+    family: str
+    optional: frozenset
+    tracked: bool
+    local_verification: bool
+    options_family: Optional[str]
+    may_create_results: bool
+
+    @property
+    def allowed_fields(self):
+        return frozenset(self.required) | self.optional | {'op','action_id','target','content_policy'}
+
+    def planner_fields(self):
+        return {'required':list(self.required), 'target':self.target, 'effect':self.effect}
+
+    def capability_fields(self):
+        return {'family':self.family,'direct':'conditional',
+                'tracked':'conditional' if self.tracked else 'not_supported',
+                'verification':'target_properties_and_package' if self.local_verification else 'legacy_operation_specific_or_content',
+                'existing_revisions':'local_preflight_required'}
+
+
+def _build_operation_contracts():
+    families = {}
+    for family, names in _LOCAL_FAMILIES.items():
+        for name in names:
+            if name in families:
+                raise RuntimeError('Duplicate operation family: '+name)
+            families[name] = family
+    if set(families) != set(OPERATION_CATALOG):
+        raise RuntimeError('Operation catalogue and family declarations diverge')
+    if (set(_LOCAL_OPTIONAL_FIELDS) | set(_LOCAL_TRACKED) | set(_LOCAL_LOCAL)) - set(families):
+        raise RuntimeError('Unknown operation in capability declarations')
+    # Same creation eligibility as v6.0; not a promise of a new object.
+    creators = {'compose','insert','clone','edit_table','copy_image','move_image','populate_table'}
+    return _MappingProxyType({name:_OperationContract(
+        name=name, target=spec['target'], required=tuple(spec['required']), effect=spec['effect'],
+        family=families[name], optional=frozenset(_LOCAL_OPTIONAL_FIELDS.get(name,())),
+        tracked=name in _LOCAL_TRACKED, local_verification=name in _LOCAL_LOCAL,
+        options_family=('character' if name in _LOCAL_CHAR else name.removeprefix('format_')) if name in _LOCAL_NEW else None,
+        may_create_results=name in creators,
+    ) for name,spec in OPERATION_CATALOG.items()})
+
+
+_OPERATION_CONTRACTS = _build_operation_contracts()
 
 
 _LOCAL_ALLOW_NOOP = _LimitContextVar('ava56_allow_noop',default=False)
@@ -5548,55 +5604,55 @@ def _module11B_inspect_revision_inventory(blob, namespace='T', max_preview_chars
 
 # ----- 1.1.B.6 - Capabilities and canonical logical inspector -----
 
+@dataclass(frozen=True)
+class _ObjectCapabilityFacts:
+    """Typed observations, not user permission or an execution preflight.
+
+    Preserve the existing IR projection exactly. Future native object kinds
+    can introduce their own local capabilities without weakening a container.
+    """
+    kind: Optional[str]
+    body_story: bool
+    editable: bool
+    sensitive_xml: bool
+    table_extension: bool
+    merged_cells: bool
+    embedded_objects: bool
+    fixed_row_heights: bool
+
+    @classmethod
+    def observe(cls, element):
+        facts=element.get('word_facts') or {}
+        table=element.get('table') or {}
+        body=element.get('story') in (None,'body')
+        sensitive=bool(facts.get('contains_sensitive_xml'))
+        editable=bool(element.get('editable') is not False and not element.get('protected') and body and not sensitive)
+        return cls(element.get('kind'),body,editable,sensitive,
+                   bool(table.get('extension_authorized')),bool(table.get('merged_cells')),
+                   bool(table.get('embedded_objects')),bool(table.get('fixed_row_heights')))
+
+    def project(self):
+        kind=self.kind; editable=self.editable
+        if kind=='paragraph':
+            return {'write_text':editable,'format':editable,'remove':editable,'insert_after':self.body_story}
+        if kind=='cell':
+            return {'write_text':editable,'format':editable}
+        if kind=='table':
+            safe=self.body_story and not self.sensitive_xml
+            restructure=safe and self.table_extension and not self.merged_cells and not self.embedded_objects and not self.fixed_row_heights
+            return {'write_cells':safe,'insert_rows':restructure,'delete_rows':restructure,
+                    'insert_columns':restructure,'delete_columns':restructure,'format':safe,
+                    'remove':safe and not self.embedded_objects}
+        if kind=='image':
+            return {'move':editable,'remove':editable,'format':editable}
+        if kind=='hyperlink':
+            return {'edit_label':editable,'edit_destination':editable,'unlink':editable}
+        return {}
+
+
 def _technical_capabilities(element):
     """Technical possibility is NOT semantic authorization; computed from WordFacts."""
-    kind = element.get("kind")
-    facts = element.get("word_facts") or {}
-    editable = (
-        element.get("editable") is not False
-        and not element.get("protected")
-        and element.get("story") in (None, "body")
-        and not facts.get("contains_sensitive_xml")
-    )
-    if kind == "paragraph":
-        return {
-            "write_text": editable,
-            "format": editable,
-            "remove": editable,
-            "insert_after": element.get("story") in (None, "body"),
-        }
-    if kind == "cell":
-        return {"write_text": editable, "format": editable}
-    if kind == "table":
-        contract = element.get("table") or {}
-        safe = element.get("story") in (None, "body") and not facts.get(
-            "contains_sensitive_xml"
-        )
-        restructure = bool(
-            safe
-            and contract.get("extension_authorized")
-            and not contract.get("merged_cells")
-            and not contract.get("embedded_objects")
-            and not contract.get("fixed_row_heights")
-        )
-        return {
-            "write_cells": safe,
-            "insert_rows": restructure,
-            "delete_rows": restructure,
-            "insert_columns": restructure,
-            "delete_columns": restructure,
-            "format": safe,
-            "remove": safe and not contract.get("embedded_objects"),
-        }
-    if kind == "image":
-        return {"move": editable, "remove": editable, "format": editable}
-    if kind == "hyperlink":
-        return {
-            "edit_label": editable,
-            "edit_destination": editable,
-            "unlink": editable,
-        }
-    return {}
+    return _ObjectCapabilityFacts.observe(element).project()
 
 def _attach_technical_capabilities(ir):
     for e in ir.get("elements", []):
@@ -5699,6 +5755,11 @@ def _module11B_inspect_capabilities(blob,namespace='T',max_preview_chars=60000,d
         caps=e.setdefault('capabilities',{})
         caps['format_local_properties']='range_preflight' if ps else 'not_supported'
         if hasattr(h,'_tc'):caps['paragraph_count']=len(ps);caps['format_cell_properties']='property_preflight'
+        if e.get('kind')=='paragraph' and not e.get('protected'):
+            candidate=_field_value_candidate(e.get('text',''))
+            if candidate and not PLACEHOLDER.search(e.get('text','')):
+                e['editable_value_candidate']=candidate
+    _inspect_native_controls(ir,handles,doc,namespace)
     return ir,handles,doc
 
 # B.1-B.5 existing IR objects, identity, content, tree and properties;
@@ -5714,6 +5775,143 @@ class _Module11BLogicalIR(dict):
         # an expensive deep copy of the native XML forest.
         result=type(self)({},self.native_model); memo[id(self)]=result
         result.update(copy.deepcopy(dict(self),memo));return result
+
+# ----- 1.1.B.9 - Typed native content controls and editable value ranges -----
+
+_CONTROL_W14 = 'http://schemas.microsoft.com/office/word/2010/wordml'
+_CONTROL_TYPES = {'checkbox':'checkbox','dropDownList':'choice','comboBox':'combo',
+                  'date':'date','text':'text','richText':'rich_text','repeatingSection':'repeating_section',
+                  'repeatingSectionItem':'repeating_item','picture':'picture','group':'group'}
+_CONTROL_DATE_FORMATS = {'yyyy-MM-dd':'%Y-%m-%d','dd.MM.yyyy':'%d.%m.%Y',
+                         'dd/MM/yyyy':'%d/%m/%Y','MM/dd/yyyy':'%m/%d/%Y',
+                         'd.M.yyyy':'%d.%m.%Y','yyyy/MM/dd':'%Y/%m/%d'}
+
+
+def _control_parts(node):
+    pr=node.find(qn('w:sdtPr')); content=node.find(qn('w:sdtContent'))
+    if pr is None or content is None:return pr,content,None,'unknown'
+    typed=[(c,_CONTROL_TYPES[_xml_local_name(c)]) for c in pr if _xml_local_name(c) in _CONTROL_TYPES and c.tag in (qn('w:'+_xml_local_name(c)), '{'+_CONTROL_W14+'}checkbox', '{'+_CONTROL_W14+'}repeatingSection', '{'+_CONTROL_W14+'}repeatingSectionItem')]
+    return (pr,content,*typed[0]) if len(typed)==1 else (pr,content,None,'unknown')
+
+
+def _control_value_facts(node):
+    pr,content,kind_node,kind=_control_parts(node)
+    def val(n,key):
+        x=n.find(qn('w:'+key)) if n is not None else None
+        return x.get(qn('w:val')) if x is not None else None
+    facts={'type':kind,'display':_project_review_text(content) if content is not None else '',
+           'alias':val(pr,'alias'),'tag':val(pr,'tag'),'native_id':val(pr,'id'),
+           'lock':val(pr,'lock'),'placeholder':pr is not None and pr.find(qn('w:showingPlcHdr')) is not None,'data_bound':pr is not None and pr.find(qn('w:dataBinding')) is not None}
+    if kind=='checkbox':
+        checked=kind_node.find('{'+_CONTROL_W14+'}checked')
+        facts['checked']=checked is not None and checked.get('{'+_CONTROL_W14+'}val','1') not in ('0','false','off')
+    elif kind in ('choice','combo'):
+        facts['options']=[{'display':x.get(qn('w:displayText'),x.get(qn('w:value'),'')),
+                           'value':x.get(qn('w:value'),'')} for x in kind_node.findall(qn('w:listItem'))]
+        facts['last_value']=kind_node.get(qn('w:lastValue'))
+    elif kind=='date':
+        facts['format']=val(kind_node,'dateFormat');facts['full_date']=kind_node.get(qn('w:fullDate'))
+    return facts
+
+
+def _control_preflight(node, doc=None):
+    """Local authority: observed structure is not itself permission to mutate."""
+    pr,content,typ,kind=_control_parts(node)
+    if not any(a.tag==qn('w:body') for a in node.iterancestors()):return 'unsupported_story'
+    if kind not in ('checkbox','choice','combo','date','text') or pr is None or content is None:
+        return 'unsupported_type'
+    if pr.find(qn('w:dataBinding')) is not None:return 'data_binding'
+    if any(_xml_local_name(c) in ('dataBinding','temporary') for c in pr):return 'bound_or_temporary'
+    lock=pr.find(qn('w:lock'))
+    if lock is not None and lock.get(qn('w:val')) not in ('unlocked','sdtLocked'):return 'content_locked'
+    if any(_is_rev(a) or a.tag==qn('w:sdt') or _xml_local_name(a) in _REVIEW_ANCHORS for a in node.iterancestors()):return 'nested_or_reviewed'
+    if any(_is_rev(a) or _xml_local_name(a) in _REVIEW_ANCHORS or a.tag==qn('w:sdt') for a in content.iter()):return 'nested_or_reviewed'
+    # Inline or one-paragraph block scalar; never flatten rich or mixed structures.
+    if any(_xml_local_name(a) not in ('sdtContent','p','pPr','r','rPr','t') and
+           not any(x.tag in (qn('w:pPr'),qn('w:rPr')) for x in a.iterancestors() if x is not node)
+           for a in content.iter()):return 'complex_content'
+    if len(list(content.iter(qn('w:p'))))>1 or not list(content.iter(qn('w:t'))):return 'complex_content'
+    if any(a.tag==qn('w:tr') and a.find(qn('w:trPr')+'/'+qn('w:hidden')) is not None for a in node.iterancestors()):return 'hidden_row'
+    # A control inside a complex field or cross-paragraph annotation is not opened.
+    if any(_xml_local_name(a) in ('fldSimple','hyperlink') for a in node.iterancestors()):return 'protected_ancestor'
+    para=next((a for a in node.iterancestors() if a.tag==qn('w:p')),None)
+    if para is not None and _in_field(para):return 'field'
+    if doc is not None:
+        settings=doc.settings.element
+        protection=settings.find(qn('w:documentProtection'))
+        if protection is not None and protection.get(qn('w:enforcement'),'0') not in ('0','false','off'):return 'document_locked'
+    if kind=='date' and _control_value_facts(node).get('format') not in _CONTROL_DATE_FORMATS:return 'date_format'
+    if kind=='checkbox':
+        for tag in ('checkedState','uncheckedState'):
+            state=typ.find('{'+_CONTROL_W14+'}'+tag)
+            try:
+                if state is None: return 'checkbox_symbol'
+                code=int(state.get('{'+_CONTROL_W14+'}val'),16)
+                if code<32 or code>0x10ffff or 0xd800<=code<=0xdfff or code in (0xfffe,0xffff):return 'checkbox_symbol'
+            except (ValueError,TypeError):return 'checkbox_symbol'
+    return None
+
+
+def _inspect_native_controls(ir,handles,doc,namespace):
+    # Native identities are tied to the physical node, not the potentially duplicate w:id.
+    # Only body controls exposed by a containing paragraph/cell are currently editable.
+    parents={}
+    for e in ir.get('elements',[]):
+        h=handles.get(e['id']);node=getattr(h,'_element',None)
+        if e.get('kind') in ('paragraph','cell') and node is not None and e.get('story') in (None,'','body'):
+            parents.setdefault(node,e)
+    for index,node in enumerate(doc.element.body.iter(qn('w:sdt')),1):
+        parent=next((parents[a] for a in node.iterancestors() if a in parents),None)
+        facts=_control_value_facts(node);reason=_control_preflight(node,doc)
+        if parent is None:reason=reason or 'unsupported_container'
+        eid=f'{namespace}.CC{index:04d}'
+        e={'id':eid,'kind':'content_control','text':facts['display'],'protected':True,
+           'editable':reason is None,'role_hint':'fillable_field',
+           'control':{**facts,'unavailable_reason':reason},
+           'capabilities':{'fill_value':'native_preflight' if reason is None else 'not_supported'}}
+        if parent is not None:
+            e['parent']=parent['id'];e['section_context']=parent.get('section_context','document')
+            parent.setdefault('content_controls',[]).append(eid)
+        ir['elements'].append(e)
+        handles[eid]={'node':node,'part':'word/document.xml','kind':'content_control','parent':parent['id'] if parent else None}
+
+
+def _isolated_control(handle):
+    node=getattr(handle,'_element',None)
+    if node is None:return None
+    controls=list(node.iter(qn('w:sdt')))
+    if len(controls)!=1:return None
+    control=controls[0]
+    if any(x.tag==qn('w:tbl') for x in node.iter()):return None
+    # Only the scalar itself, no adjacent labels or other content to erase.
+    if any((x.text or '').strip() and control not in x.iterancestors() for x in node.iter(qn('w:t'))):return None
+    if any(_xml_local_name(x) in PROTECTED_TAGS-{'sdt'} and control not in x.iterancestors() for x in node.iter()):return None
+    return control
+
+
+def _field_value_candidate(text):
+    # Lexical evidence only. The planner explicitly selects the existing value,
+    # or a semantic after_label annotation supplies the interpretation.
+    m=re.fullmatch(r'([^\n\t:]{1,75}:[ ]+)([^\n\t]+)',text or '')
+    if not m or not m.group(2).strip():return None
+    return {'prefix':m.group(1),'value':m.group(2)}
+
+
+def _field_value_preflight(p, old, new):
+    candidate=_field_value_candidate(p.text)
+    if candidate is None or candidate['value']!=old or any(c in new for c in '\r\n\t'):
+        raise AVAIssue('FIELD_VALUE_RANGE','Valeur exacte apres libelle requise; pour des blocs utiliser insert.')
+    if _protected(p._p) or any(_is_rev(x) or _xml_local_name(x) in _REVIEW_ANCHORS for x in p._p.iter()):
+        raise AVAIssue('FIELD_VALUE_PROTECTED','Champ textuel protege.')
+    # The range must contain only writable ordinary text tokens. Use offsets
+    # rather than a search that might find the same word inside the label.
+    text,runs,barriers=_build_text_run_map(p._p)
+    start=len(candidate['prefix']);end=len(text)
+    tokens=[(n,lo,hi,v) for _,a,b,ts,safe,link in runs if a<end and b>start and safe and not link for n,lo,hi,v in ts if lo<end and hi>start]
+    if text!=p.text or any(start<=x<end for x in barriers) or not tokens or any(n.tag!=qn('w:t') for n,_,_,_ in tokens) or sum(min(hi,end)-max(lo,start) for _,lo,hi,_ in tokens)!=len(old):
+        raise AVAIssue('FIELD_VALUE_PROTECTED','Limites natives du champ non garanties.')
+    return candidate,tokens,start,end
+
 
 def inspect_document(blob,namespace='T',max_preview_chars=60000,doc_override=None):
     # Internal executor inspections already have their own live handles. Keep
@@ -5828,21 +6026,46 @@ def _module11B_live_lineage(nodes, parts):
             result[eid] = {**_locator(node, part), 'digest': _digest_node(node)}
     return result
 
+@dataclass(frozen=True)
+class _LogicalIdentityEvidence:
+    """A snapshot address and kind, not a persistent OOXML ID by itself."""
+    part: str
+    path: Tuple[int, ...]
+    kind: str
+
+    @classmethod
+    def from_locator(cls, eid, locator):
+        return cls(locator['part'],tuple(locator['path']),re.sub(r'\d+', '#', eid))
+
+
+@dataclass
+class _TransactionIdentities:
+    """Stable request aliases mapped to the current snapshot, never by text.
+
+    Losing native lineage drops an alias rather than rebinding by position.
+    This preserves v6.0's rules; allocation of additional kinds is later work.
+    """
+    bindings: Dict[str, str] = field(default_factory=dict)
+
+    def advance(self, mapping):
+        self.bindings = {alias:mapping[current] for alias,current in self.bindings.items() if current in mapping}
+
+    def publish(self, results):
+        self.bindings.update(results)
+
+
 def _module11B_reconcile(lineage, current_model):
     by_location = _m11_defaultdict(list)
     for eid, (part, node) in current_model.logical_nodes.items():
         loc = _locator(node, part)
-        by_location[(part, tuple(loc['path']))].append(eid)
+        by_location[_LogicalIdentityEvidence.from_locator(eid,loc)].append(eid)
     result = {}
     fragments = {}
     for old, loc in lineage.items():
         if loc.get('kind') == 'unresolved':
             continue
-        candidates = by_location[(loc['part'], tuple(loc['path']))]
-        # Keep logical kind as well as physical identity. Multiple aliases of a
-        # merged cell, for example, are not interchangeable without evidence.
-        kind = re.sub(r'\d+', '#', old)
-        matches = [eid for eid in candidates if re.sub(r'\d+', '#', eid) == kind]
+        # Same kind, native address and digest are all required.
+        matches = by_location[_LogicalIdentityEvidence.from_locator(old,loc)]
         if len(matches) == 1 and _digest_node(current_model.logical_nodes[matches[0]][1]) == loc['digest']:
             if loc.get('kind') == 'fragment':
                 fragments[old] = {'target':matches[0], 'start':loc['start'], 'end':loc['end']}
@@ -6042,6 +6265,8 @@ def _module11C_reduced_content(ir, *, source=False, rewrite=False, level=0):
             item["field_signals"] = e["field_signals"]
         if e.get("capabilities"):
             item["capabilities"] = e["capabilities"]
+        for key in ('control','content_controls','editable_value_candidate'):
+            if key in e:item[key]=e[key]
         if e.get("parent"):
             item["parent"] = e["parent"]
         if e.get("protected"):
@@ -6405,6 +6630,8 @@ def _record(element):
         rec["text"] = preview
     if element.get("field_signals"):
         rec["field_signals"] = element["field_signals"]
+    for key in ('control','content_controls','editable_value_candidate'):
+        if key in element:rec[key]=element[key]
     if kind == "cell":
         # Essential for matching native Word coordinates and meaningful blanks.
         rec["position"] = [element.get("row"), element.get("column")]
@@ -7042,7 +7269,7 @@ async def analyze_document_semantics(
             "annotations": {},
             "visual_status": "not_requested",
         }
-    elements = ir.get("elements", [])
+    elements = [e for e in ir.get("elements", []) if e.get('kind')!='content_control']
     ids = {e["id"] for e in elements}
     records = [_record(e) for e in elements]
     annotations = {}
@@ -7472,19 +7699,12 @@ async def _repair_semantic_annotations(
 # ----- 2.A.1 - Operation catalogue and prompts -----
 
 def _module2A_catalogue_contract():
-    return {
-        op: {
-            "required": list(spec["required"]),
-            "target": spec["target"],
-            "effect": spec["effect"],
-        }
-        for op, spec in OPERATION_CATALOG.items()
-    }
+    return {op: contract.planner_fields() for op,contract in _OPERATION_CONTRACTS.items()}
 
 def planning_prompt():
     return (f"The actions array must contain at most {_plan_action_limit()} operations. "
             "Use the fewest logical actions that fully satisfy the request; never omit required changes to fit this limit.\n"
-            + """You are the semantic planner for AVA Word Generator V6.0.0.
+            + """You are the semantic planner for AVA Word Generator V6.1.0-alpha.2.
 Return ONE valid JSON object with schema "ava.document-plan.v4", base:
 "blank" | "template_style" | "template_patch" | "source_patch", and actions:[...].
 Do not output XML, Word anchor IDs, OOXML node paths, python code or commentary.
@@ -7496,6 +7716,7 @@ Rules:
 - For local edit use targeted operations. For a truly global, explicitly requested overhaul, a single {"op":"compose","scope":"whole_document","blocks":[...]} can replace the SOURCE body; this is destructive and must NOT be chosen for local edits. Carry forward all content and images not requested for deletion. Preserve the source's styles by default.
 - To borrow visual formatting from a supplied template in edit, use {"op":"copy_format","target":"S.B0001","reference":"T.B0001"} for tables (preserves source cells/merges), or paragraph/cell target S.* and matching T.* reference. The template is not copied wholesale. For structural table changes also use edit_table where technically allowed.
 - Review policy is determined by Python, never by the planner. In tracked mode targeted text changes, native character/paragraph/cell/section property changes, supported comment operations and explicit revision resolution are conditional on exact XML preflight. Tracked structural insert/remove/move, table restructuring, list conversion and image/link mutations are not yet supported. Do not substitute direct edits for tracked edits.
+- NATIVE FORM CONTROLS: use fill with an exact content_control CC ID, not replace_span on the label or a literal glyph outside the control. text is "true" or "false" for checkbox, an exact option for choice, ISO date or declared format for date. Only native_preflight controls support filling, never deleting their wrappers. An isolated scalar in a cell may also be filled by its cell ID. No tracked control value changes. For an editable_value_candidate use fill with field_value equal to its exact current value; this preserves the label. An unconfirmed colon in prose does not establish a field. For distinct paragraphs or native list items use insert blocks, not newline characters in a scalar field.
 - CHARACTER FORMATTING: use format_span {target,find,options,occurrence?}; use format_spans {target,spans:[{find,options,occurrence?},...]} for multiple nonoverlapping fragments in one paragraph, and format_characters {target,options} for all text in a paragraph. Exact find; occurrence omitted requires uniqueness, positive integer is 1-based, or use "all". Options are typed in operation_catalog. E.g. {"op":"format_span","target":"S.P0001","find":"exact text","options":{"color":"FF0000","bold":true}}. Never replace a text with itself to simulate formatting. replace_span(s) accept text only, not style properties. For a replacement followed by character styling, put replace_span(s) FIRST and format_span(s) afterwards, using the exact resulting text and unambiguous occurrence selectors. In tracked mode Python can style insertions created by the current native batch; preexisting revisions remain protected.
 - PARAGRAPH/CELL/SECTION FORMATTING: use format_paragraph {target,options}, format_cell {target,options}, format_section {target,options}; use existing section IDs in sections. For a multiparagraph cell use paragraph_index (zero-based) for span/paragraph operations. Legacy format uses an existing paragraph style. Do not invent style names or element IDs. One action per object/property family; group spans in format_spans. Use only requested properties.
 - Native local operations can combine with one another and with compatible direct structural actions in an ordered sequence; mixed tracked edits with non-native operations, structural edits or annotations may be unsupported; revision resolution followed by compatible edits uses a single combined plan as described below. Never omit an unsupported portion of the user request. If the requested task cannot be expressed completely with supported operations, return {"schema":"ava.document-plan.v4","base":<required base>,"actions":[],"unsupported_task":"specific reason"}. Do not return a substitute plan that changes text instead of formatting it.
@@ -7584,16 +7805,15 @@ Mandatory rules:
 """)
 
 def _typed_operation_catalogue():
-    return {op:{'family':family,'direct':'conditional','tracked':('conditional' if op in _LOCAL_TRACKED else 'not_supported'),
-                'verification':('target_properties_and_package' if op in _LOCAL_LOCAL else 'legacy_operation_specific_or_content'),
-                'existing_revisions':'local_preflight_required'} for family,ops in _LOCAL_FAMILIES.items() for op in ops}
+    return {op:_OPERATION_CONTRACTS[op].capability_fields() for ops in _LOCAL_FAMILIES.values() for op in ops}
 
 def catalogue_llm():
-    result=_module2A_catalogue_contract();caps=_typed_operation_catalogue()
+    result=_module2A_catalogue_contract()
     for op,spec in result.items():
-        cap=caps[op];spec['tracking']=cap['tracked'];spec['optional']=sorted(_LOCAL_OPTIONAL_FIELDS.get(op,set())-{'_fill_append_after_label'})
-        if op in _LOCAL_NEW:
-            family='character' if op in _LOCAL_CHAR else op.removeprefix('format_');spec['options_schema']=_LOCAL_SCHEMA_OPTIONS[family]
+        contract=_OPERATION_CONTRACTS[op]
+        spec['tracking']=contract.capability_fields()['tracked'];spec['optional']=sorted(contract.optional-{'_fill_append_after_label'})
+        if contract.options_family is not None:
+            spec['options_schema']=_LOCAL_SCHEMA_OPTIONS[contract.options_family]
     return result
 
 
@@ -8421,6 +8641,36 @@ def _module2B_compile_document_operations(
                     "copy_image exige une ancre dans le corps du document.",
                     target=t,
                 )
+        if op=='fill' and 'field_value' in a and not element:
+            raise AVAIssue('FIELD_VALUE_RANGE','Cible de champ existante requise.',target=t)
+        if op == 'fill' and element:
+            # Backward-compatible lowering of an isolated scalar to its exact control.
+            if element.get('kind') in ('paragraph','cell') and element.get('protected') and not a.get('field_value'):
+                node=_isolated_control(valid_target.get(t))
+                if node is not None:
+                    ids=[eid for eid in element.get('content_controls',[]) if valid_target.get(eid,{}).get('node') is node]
+                    if len(ids)==1:t=ids[0];a['target']=t;element=byid[t]
+            if element.get('kind')=='content_control':
+                if 'field_value' in a:raise AVAIssue('FIELD_VALUE_RANGE','field_value est reserve aux champs textuels.',target=t)
+                handle=valid_target[t]
+                if not element.get('editable') or not handle.get('parent'):
+                    raise AVAIssue('CONTROL_VALUE_PROTECTED','Controle non modifiable: '+str(element.get('control',{}).get('unavailable_reason')),target=t)
+                try:_control_expected(handle['node'],a['text'],valid_target.get('_document'))
+                except AVAIssue as exc:
+                    exc.target=t;raise
+                continue
+            if 'field_value' in a or (element.get('kind')=='paragraph' and element.get('editable_value_candidate') and ann.get('semantic_role')=='fillable_field' and ann.get('ambiguity')=='none' and ann.get('fill_scope')=='after_label'):
+                if element.get('kind')!='paragraph':raise AVAIssue('FIELD_VALUE_RANGE','Champ textuel de paragraphe requis.',target=t)
+                candidate=element.get('editable_value_candidate') or {}
+                explicit='field_value' in a
+                old_value=a.get('field_value',candidate.get('value'))
+                new_value=_strip_repeated_field_label(a['text'],{'label_prefix':candidate.get('prefix')})
+                try:_field_value_preflight(valid_target[t],old_value,new_value)
+                except AVAIssue:
+                    # Optional semantic enrichment must not narrow a legacy fill.
+                    # An explicit range, unlike an inferred range, is a contract.
+                    if explicit:raise
+                else:a['field_value']=old_value;a['text']=new_value
         if op == "fill" and element and element.get("kind") == "paragraph":
             signals = element.get("field_signals") or {}
             if signals.get("label_prefix") or signals.get("fixed_prefix"):
@@ -8709,6 +8959,10 @@ def _module2B_compile_document_operations(
                 wants_merge = any(x["action"] == "merge_cells" for x in a["changes"])
                 if wants_merge:
                     _preflight_existing_table_merges(valid_target[t], a["changes"], t)
+                    table=valid_target[t]
+                    for ch in a['changes']:
+                        if ch['action']=='set_cell' and type(ch.get('row')) is int and type(ch.get('col')) is int and 0<=ch['row']<len(table.rows) and 0<=ch['col']<len(table.columns) and _isolated_control(table.cell(ch['row'],ch['col'])) is not None:
+                            raise AVAIssue('PROTECTED_CELL','Editer la valeur du controle dans une phase distincte de la fusion.',target=t)
                 elif c["merged_cells"] and any(
                     x["action"] != "set_cell" for x in a["changes"]
                 ):
@@ -9570,16 +9824,16 @@ def _module2B_compile_sequence(raw,spec,source_ir,target_ir,source_handles,targe
     intent=_intent_from_spec(spec);creation=base in ('blank','template_style')
     policy=_resolve_review_policy(intent,spec.get('track_changes'),source_ir.get('revision_facts',{}),target_ir.get('revision_facts',{}))
     original=(source_ir,target_ir,source_handles,target_handles,source_handles.get('_local_edit_source_blob',b''),target_handles.get('_local_edit_source_blob',b''))
-    state=original;phase_base=base;phase_spec=dict(spec);phases=[];identities={};tails={}
+    state=original;phase_base=base;phase_spec=dict(spec);phases=[];tails={}
     initial_handles=source_handles if base=='source_patch' else target_handles if base=='template_patch' else {}
-    identities={k:k for k in initial_handles if isinstance(k,str) and k.startswith(('S.','T.'))}
+    identities=_TransactionIdentities({k:k for k in initial_handles if isinstance(k,str) and k.startswith(('S.','T.'))})
     for index,action in enumerate(plan['actions']):
         ns='T' if phase_base=='template_patch' else 'S'
         sh,th=state[2:4];handles=sh if ns=='S' else th
         if creation and index==0:
             current=copy.deepcopy(action)
         else:
-            current=_sequence_remap(action,identities,ns,handles)
+            current=_sequence_remap(action,identities.bindings,ns,handles)
             # Consecutive insertions at one original anchor keep their order.
             if action['op']=='insert' and action.get('position','after')=='after' and action.get('target') in tails and tails[action['target']] in handles:
                 current['target']=tails[action['target']]
@@ -9609,12 +9863,12 @@ def _module2B_compile_sequence(raw,spec,source_ir,target_ir,source_handles,targe
         mapping,_=_module11B_reconcile(lineage,model)
         old_ir=state[0] if ns=='S' else state[1]
         if not (creation and index==0):_module11B_carry_analysis(old_ir,ni,mapping)
-        identities={k:mapping[v] for k,v in identities.items() if v in mapping}
+        identities.advance(mapping)
         tails={k:mapping[v] for k,v in tails.items() if v in mapping}
         # Only transformations with creation effects can expose new identities.
         # An incomplete initial binding must never turn a surviving node into
         # a purported result of a different action.
-        creates=current['op'] in ('compose','insert','clone','edit_table','copy_image','move_image','populate_table')
+        creates=_OPERATION_CONTRACTS[current['op']].may_create_results
         if creates:
             aliases,top=_sequence_created_aliases(action['action_id'],model,lineage)
             unbound=capture.get('unbound',set())
@@ -9630,7 +9884,7 @@ def _module2B_compile_sequence(raw,spec,source_ir,target_ir,source_handles,targe
             if uncertain.intersection({'P','B'}):aliases.pop(action['action_id'],None)
         else:
             aliases,top={},[]
-        identities.update(aliases)
+        identities.publish(aliases)
         if current['op']=='insert' and action.get('position','after')=='after' and top and action.get('target') not in (None,'document'):
             tails[action['target']]=top[-1]
         state=next_state;phase_base=next_base
@@ -9989,7 +10243,7 @@ def _module2C_validate_action_contract(plan):
             _revision_issue("REVISION_TARGET_INVALID", "Liste non vide d identifiants de revision exacte requise.")
         if a["op"] in _REVISION_ALL and a.get("target")!="document":
             _revision_issue("REVISION_TARGET_INVALID", "Cible document obligatoire pour une resolution globale.")
-        for required in OPERATION_CATALOG[a["op"]]["required"]:
+        for required in _OPERATION_CONTRACTS[a["op"]].required:
             if required not in a:
                 raise AVAIssue(
                     "MISSING_OPERATION_FIELD",
@@ -10004,6 +10258,8 @@ def _module2C_validate_action_contract(plan):
             "insert_hyperlink",
         ):
             guard_text(a["text"])
+        if a['op']=='fill' and 'field_value' in a and (not isinstance(a['field_value'],str) or not a['field_value']):
+            raise AVAIssue('FIELD_VALUE_RANGE','field_value doit etre le texte exact non vide.')
         if a["op"] in (
             "replace_span",
             "edit_hyperlink_text",
@@ -10330,7 +10586,7 @@ def validate_plan_schema(plan):
     _module2C_validate_action_contract(plan)
     for a in plan['actions']:
         op=a['op']
-        allowed=set(OPERATION_CATALOG[op]['required']) | {'op','action_id','target','content_policy'} | _LOCAL_OPTIONAL_FIELDS.get(op,set())
+        allowed=_OPERATION_CONTRACTS[op].allowed_fields
         if set(a)-allowed:
             _local_edit_issue('UNKNOWN_ACTION_FIELD','Champ non reconnu: ne pas simuler une operation avec des proprietes ignorees.',str(a.get('target','')),operation=op,unknown=sorted(set(a)-allowed),allowed=sorted(allowed))
         _validate_action(a)
@@ -10643,10 +10899,20 @@ def _simulate_table_changes(table, changes, target):
             orig_col = col_map[ci]
             if orig_row is not None and orig_col is not None:
                 _assert_merge_anchor(table, orig_row, orig_col)
+            native_cell=False
+            if (orig_row is not None and orig_col is not None and not _hidden_row(table.rows[orig_row])
+                    and all(x['action']=='set_cell' for x in changes)
+                    and any(a.tag==qn('w:body') for a in table._tbl.iterancestors())):
+                control=_isolated_control(table.cell(orig_row,orig_col))
+                if control is not None:
+                    _control_expected(control,change.get('text',''),table.part.document)
+                    if sum(x.get('row')==ri and x.get('col')==ci for x in changes)!=1:
+                        raise AVAIssue('CONFLICTING_ACTIONS','Controle cible plusieurs fois.',target=target)
+                    native_cell=True
             if orig_row is not None and (
                 _hidden_row(table.rows[orig_row])
                 or orig_col is not None
-                and _protected(table.cell(orig_row, orig_col)._tc)
+                and _protected(table.cell(orig_row, orig_col)._tc) and not native_cell
             ):
                 raise AVAIssue(
                     "PROTECTED_CELL",
@@ -10753,6 +11019,10 @@ def _validate_review_constraints(plan, policy, source_ir, target_ir, source_hand
         op = a["op"]
         target = a.get("target", "document")
         h = handles.get(target)
+        if isinstance(h,dict) and h.get('kind')=='content_control':
+            if policy['mutation_tracking'] or review_present:
+                _review_issue('TRACKED_OPERATION_UNSUPPORTED','Modification de controle natif avec suivi ou historique non qualifiee.',target)
+            continue
         if review_present and op in _REVIEW_TEXT_OPS | {"insert", "format"}:
             doc = handles.get("_document")
             if doc is not None:
@@ -11658,7 +11928,83 @@ async def _execute_phase_with_repair(
 
 # ----- 3.B.1 - Text and character transformations -----
 
-def _paragraph_set(p, new_text, preserve_prefix=False, append_after_label=False):
+def _control_expected(node, value, doc=None):
+    reason=_control_preflight(node,doc)
+    if reason:raise AVAIssue('CONTROL_VALUE_PROTECTED','Controle non modifiable: '+reason)
+    if not isinstance(value,str) or any(c in value for c in '\r\n\t'):
+        raise AVAIssue('INLINE_TEXT_CONTROL','Un controle scalaire exige une valeur sur une ligne.')
+    pr,content,typ,kind=_control_parts(node);facts=_control_value_facts(node)
+    facts['placeholder']=False
+    if kind=='checkbox':
+        normalized=value.strip().casefold()
+        if normalized in ('true','1','x','[x]','☒','☑','✓'):checked=True
+        elif normalized in ('false','0','[ ]','☐'):checked=False
+        else:raise AVAIssue('CONTROL_VALUE_INVALID','Case: utiliser true ou false.')
+        state=typ.find('{'+_CONTROL_W14+'}'+('checkedState' if checked else 'uncheckedState'))
+        facts.update(checked=checked,display=chr(int(state.get('{'+_CONTROL_W14+'}val'),16)))
+    elif kind in ('choice','combo'):
+        matches=[x for x in facts['options'] if value in (x['display'],x['value'])]
+        if len(matches)==1:facts.update(display=matches[0]['display'],last_value=matches[0]['value'])
+        elif not matches and kind=='combo':facts.update(display=value,last_value=None)
+        else:raise AVAIssue('CONTROL_VALUE_INVALID','Option absente ou ambigue; choisir une valeur declaree.')
+    elif kind=='date':
+        from datetime import datetime
+        fmt=_CONTROL_DATE_FORMATS[facts['format']]
+        parsed=None
+        for pattern in ('%Y-%m-%d',fmt):
+            try:parsed=datetime.strptime(value,pattern);break
+            except ValueError:pass
+        if parsed is None:raise AVAIssue('CONTROL_VALUE_INVALID','Date invalide; utiliser ISO ou format declare.')
+        display=parsed.strftime(fmt)
+        if facts['format']=='d.M.yyyy':display=f'{parsed.day}.{parsed.month}.{parsed.year}'
+        facts.update(display=display,full_date=parsed.strftime('%Y-%m-%dT00:00:00Z'))
+    else:facts['display']=value
+    return facts
+
+
+def _control_structure(node):
+    # Preserve identity, wrapper, choices, styles and every non-value property.
+    n=copy.deepcopy(node);pr,content,typ,kind=_control_parts(n)
+    for t in content.iter(qn('w:t')):
+        t.text='';t.attrib.pop('{http://www.w3.org/XML/1998/namespace}space',None)
+    placeholder=pr.find(qn('w:showingPlcHdr'))
+    if placeholder is not None:pr.remove(placeholder)
+    if kind=='checkbox':
+        state=typ.find('{'+_CONTROL_W14+'}checked')
+        if state is not None:typ.remove(state)
+    elif kind=='date':typ.attrib.pop(qn('w:fullDate'),None)
+    elif kind in ('choice','combo'):typ.attrib.pop(qn('w:lastValue'),None)
+    return hashlib.sha256(_canonical_xml(n)).hexdigest()
+
+
+def _control_set(node,value,doc):
+    expected=_control_expected(node,value,doc)
+    pr,content,typ,kind=_control_parts(node)
+    texts=list(content.iter(qn('w:t')))
+    _write_word_text(texts[0],expected['display'])
+    for t in texts[1:]:_write_word_text(t,'')
+    placeholder=pr.find(qn('w:showingPlcHdr'))
+    if placeholder is not None:pr.remove(placeholder)
+    if kind=='checkbox':
+        tag='{'+_CONTROL_W14+'}checked';state=typ.find(tag)
+        if state is None:state=_review_xml.Element(tag);typ.insert(0,state)
+        state.set('{'+_CONTROL_W14+'}val','1' if expected['checked'] else '0')
+    elif kind=='date':typ.set(qn('w:fullDate'),expected['full_date'])
+    elif kind in ('choice','combo'):
+        if expected['last_value'] is None:typ.attrib.pop(qn('w:lastValue'),None)
+        else:typ.set(qn('w:lastValue'),expected['last_value'])
+
+
+def _set_field_value(p,old,new):
+    candidate,tokens,start,end=_field_value_preflight(p,old,new)
+    for i,(node,lo,hi,value) in enumerate(tokens):
+        left=max(0,start-lo);right=min(len(value),end-lo)
+        _write_word_text(node,value[:left]+(new if i==0 else '')+value[right:])
+
+def _paragraph_set(p, new_text, preserve_prefix=False, append_after_label=False, field_value=None):
+    if preserve_prefix and field_value is not None:
+        _set_field_value(p,field_value,new_text)
+        return
     if _protected(p._p):
         raise AVAIssue(
             "PROTECTED_ELEMENT", "Paragraphe avec un objet Word non modifiable."
@@ -12658,28 +13004,61 @@ def _insert_style_is_visible(style):
     """Never propagate an authoring/help style with inherited w:vanish."""
     return style is not None and _style_declared_hidden(style) is not True
 
+def _insert_heading_reference(doc,reference,level):
+    """One same-story prototype for the style and local structural properties."""
+    if reference is None:return None,None
+    node=reference._p
+    styles={style.style_id:style for style in doc.styles if style.type==1}
+    for candidate in [node,*list(node.itersiblings(preceding=True))]:
+        if candidate.tag!=qn('w:p'):continue
+        pr=candidate.find(qn('w:pPr'));sid=pr.find(qn('w:pStyle')) if pr is not None else None
+        style=styles.get(sid.get(qn('w:val'))) if sid is not None else None
+        if style is not None and _insert_style_is_visible(style) and _insert_heading_level(style)==level:
+            return style,candidate
+    return None,None
+
+
 def _insert_nearby_heading_style(doc, reference, level):
-    """Prefer an existing visible native heading used near the insertion site."""
-    if reference is None:
-        return None
-    node = reference._p
-    # The original anchor may follow many normal paragraphs; find the nearest
-    # real heading rather than guessing from the template name.
-    styles_by_id = {style.style_id: style for style in doc.styles if style.type == 1}
-    for candidate in [node, *list(node.itersiblings(preceding=True))]:
-        if candidate.tag != qn("w:p"):
-            continue
-        ppr = candidate.find(qn("w:pPr"))
-        pstyle = ppr.find(qn("w:pStyle")) if ppr is not None else None
-        sid = pstyle.get(qn("w:val")) if pstyle is not None else None
-        if sid is None:
-            continue
-        style = styles_by_id.get(sid)
-        if style is None:
-            continue
-        if _insert_style_is_visible(style) and _insert_heading_level(style) == level:
-            return style.name
-    return None
+    style,_=_insert_heading_reference(doc,reference,level)
+    return style.name if style is not None else None
+
+
+@dataclass(frozen=True)
+class _InsertionPrototype:
+    """Allowlisted native properties, never a clone of a paragraph or its history."""
+    style_id: str
+    properties: Tuple[Any,...]
+
+
+def _insert_heading_prototype(doc,reference,level,selected):
+    style,node=_insert_heading_reference(doc,reference,level)
+    if node is None or style.name!=selected:return None
+    pr=node.find(qn('w:pPr'));num=pr.find(qn('w:numPr'))
+    if num is None or any(_is_rev(n) for n in num.iter()):return None
+    nid=num.find(qn('w:numId'))
+    if nid is None or not (nid.get(qn('w:val')) or '').isdigit() or nid.get(qn('w:val'))=='0':return None
+    # Continue an existing same-package list instance, never copy a restart,
+    # relationship, identifier, review marker or section boundary.
+    if any(n.tag not in (qn('w:ilvl'),qn('w:numId')) for n in num):return None
+    try:
+        numbering=doc.part.numbering_part.element
+        if not any(n.get(qn('w:numId'))==nid.get(qn('w:val')) for n in numbering.findall(qn('w:num'))):return None
+    except (AttributeError,KeyError,NotImplementedError):return None
+    return _InsertionPrototype(style.style_id,(copy.deepcopy(num),))
+
+
+def _apply_insertion_prototype(paragraph,prototype):
+    if prototype is None or paragraph.style.style_id!=prototype.style_id:return
+    pr=paragraph._p.get_or_add_pPr()
+    order=_LOCAL_ORDER['pPr'].split()
+    for prop in prototype.properties:
+        name=_xml_local_name(prop)
+        if name not in order:continue
+        old=pr.find(prop.tag)
+        if old is not None:pr.remove(old)
+        following=['w:'+x for x in order[order.index(name)+1:]]
+        pr.insert_element_before(copy.deepcopy(prop),*following)
+
 
 def _insert_paragraph_style(reference, text):
     """Reuse visible local formatting only for a compatible plain paragraph.
@@ -12868,6 +13247,8 @@ def _append_blocks(
                 _insert_nearby_heading_style(doc, context_paragraph, level) or selected
             )
         p = doc.add_paragraph(style=selected)
+        if typ in ('heading1','heading2','heading3') and after is not None:
+            _apply_insertion_prototype(p,_insert_heading_prototype(doc,context_paragraph,int(typ[-1]),selected))
         if (
             typ == "paragraph"
             and context_paragraph is not None
@@ -13086,7 +13467,7 @@ def _apply_table_format(doc, table, options, report):
                     first = False
     report["tables_formatted"] = report.get("tables_formatted", 0) + 1
 
-def _edit_table(doc, t, changes, report, merge_audits=None):
+def _edit_table(doc, t, changes, report, merge_audits=None, control_witnesses=None, target=""):
     """Validated schema/cell edits; no table reconstruction, no hidden object loss."""
     if any(change["action"] == "merge_cells" for change in changes):
         _preflight_existing_table_merges(t, changes, "table")
@@ -13105,7 +13486,15 @@ def _edit_table(doc, t, changes, report, merge_audits=None):
             ):
                 raise AVAIssue("CELL_OUT_OF_RANGE", "set_cell hors limites.")
             _assert_merge_anchor(t, ri, ci)
-            _cell_set(t.cell(ri, ci), guard_text(change.get("text", "")))
+            cell=t.cell(ri,ci);value=guard_text(change.get('text',''))
+            control=_isolated_control(cell) if all(x['action']=='set_cell' for x in changes) and any(a.tag==qn('w:body') for a in t._tbl.iterancestors()) else None
+            if control is not None and control_witnesses is not None:
+                eid=f'{target}.R{ri:03d}.C{ci:03d}'
+                control_witnesses.extend([(control,'word/document.xml','control_value',_control_expected(control,value,doc),eid),
+                                          (control,'word/document.xml','control_structure',_control_structure(control),eid)])
+                _control_set(control,value,doc)
+                report['controls_filled']=report.get('controls_filled',0)+1
+            else:_cell_set(cell,value)
             report["cells_filled"] += 1
             continue
         if action == "merge_cells":
@@ -16236,6 +16625,9 @@ def _module3B_execute_document_operations(
                         table_prototype=table_prototype,
                     )
                     report["inserted_blocks"] += 1
+                elif op=='fill' and isinstance(obj,dict) and obj.get('kind')=='content_control':
+                    _control_set(obj['node'],value,doc)
+                    report['controls_filled']=report.get('controls_filled',0)+1
                 elif hasattr(obj, "_tc"):
                     _cell_set(obj, value, fill=op == "fill")
                     report["cells_filled"] += 1
@@ -16245,6 +16637,7 @@ def _module3B_execute_document_operations(
                         value,
                         preserve_prefix=op == "fill",
                         append_after_label=bool(a.get("_fill_append_after_label")),
+                        field_value=a.get('field_value'),
                     )
                     report["paragraphs_filled"] += 1
                 else:
@@ -16309,7 +16702,7 @@ def _module3B_execute_document_operations(
             elif op == "edit_table":
                 if not hasattr(obj, "_tbl"):
                     raise AVAIssue("TABLE_REQUIRED", "edit_table exige un tableau.")
-                _edit_table(doc, obj, a["changes"], report, merge_audits=merge_audits)
+                _edit_table(doc, obj, a["changes"], report, merge_audits=merge_audits, control_witnesses=local_witnesses, target=target)
             elif op in ("move", "clone"):
                 src = handles.get(a["target"] if op == "move" else a.get("source"))
                 dest = handles.get(a.get("after"))
@@ -17171,7 +17564,7 @@ def _package_digest(blob):
 
 # ----- 3.C.2 - Operation postconditions -----
 
-def _module3C_verify_document_operations(plan, blob):
+def _module3C_verify_document_operations(plan, blob, review_report=None):
     """Conservative content postconditions; do not claim visual pixel equivalence."""
     doc = Document(io.BytesIO(blob))
     texts = [p.text for p in doc.paragraphs]
@@ -17182,10 +17575,16 @@ def _module3C_verify_document_operations(plan, blob):
     normalized = lambda s: re.sub(r"\s+", " ", str(s or "")).strip()
     normal = normalized(content)
     issues = []
+    witnesses=(review_report or {}).get('legacy_target_witnesses',[])
+    native_values={w['target'] for w in witnesses if w['property']=='control_value'} & {w['target'] for w in witnesses if w['property']=='control_structure'}
+    if native_values:_verify_serialized_document_edits(witnesses,blob)
     for action in plan.get("actions", []):
         op = action.get("op")
         aid = action.get("action_id")
         if op in ("fill", "replace", "replace_span"):
+            if op=='fill' and re.fullmatch(r'[ST]\.CC\d+',str(action.get('target',''))):
+                if action.get('target') not in native_values:raise AVAIssue('CONTROL_POSTCONDITION_MISSING','Preuves natives des controles absentes.',phase='verification',recoverable=False)
+                continue
             desired = normalized(action.get("text", ""))
             # Some legal values (empty or newline) have no searchable fingerprint.
             if desired and desired not in normal:
@@ -17216,6 +17615,8 @@ def _module3C_verify_document_operations(plan, blob):
         elif op == "edit_table":
             for change in action.get("changes", []):
                 if change.get("action") == "set_cell":
+                    eid=f"{action.get('target','')}.R{change['row']:03d}.C{change['col']:03d}"
+                    if eid in native_values:continue
                     expected = normalized(change.get("text"))
                     if expected and expected not in normal:
                         issues.append(
@@ -17296,7 +17697,7 @@ def _module3C_verify_review_guarded(plan, blob, review_report=None):
         out = io.BytesIO()
         doc.save(out)
         return _module3C_verify_document_operations(plan, out.getvalue())
-    return _module3C_verify_document_operations(plan, blob)
+    return _module3C_verify_document_operations(plan, blob, review_report=review_report)
 
 def _module3C_verify_single_phase(plan,blob,review_report=None):
     policy=_checked_policy(plan)
@@ -17310,6 +17711,11 @@ def _module3C_verify_single_phase(plan,blob,review_report=None):
             _local_edit_issue('TARGET_POSTCONDITION_FAILED','Les cibles ne correspondent pas au resultat valide.',recoverable=False,phase='verification')
         return {'content_postconditions_checked':True,'target_postconditions_verified':True,'verification_scope':'compiled_local_actions_not_semantic_task_coverage'}
     result=_module3C_verify_review_guarded(plan,blob,review_report=review_report)
+    controls={a.get('target') for a in plan.get('actions',[]) if a.get('op')=='fill' and re.fullmatch(r'[ST]\.CC\d+',str(a.get('target','')))}
+    if controls:
+        witnessed={w['target'] for w in (review_report or {}).get('legacy_target_witnesses',[]) if w['property']=='control_value'}
+        structures={w['target'] for w in (review_report or {}).get('legacy_target_witnesses',[]) if w['property']=='control_structure'}
+        if not controls<=witnessed & structures:raise AVAIssue('CONTROL_POSTCONDITION_MISSING','Preuves natives des controles absentes.',phase='verification',recoverable=False)
     if review_report and review_report.get('legacy_target_witnesses'):
         result['legacy_target_postconditions_count']=_verify_serialized_document_edits(review_report['legacy_target_witnesses'],blob)
     result['verification_scope']='compiled_actions_not_semantic_task_coverage'
@@ -17321,6 +17727,9 @@ def _module3C_verify_single_phase(plan,blob,review_report=None):
 def _document_edit_expected(a,obj,source_handles,doc):
     op=a['op'];target=a.get('target','')
     if op not in ('replace','fill','copy','replace_span','replace_spans','format','edit_hyperlink_text'):return []
+    if op=='fill' and isinstance(obj,dict) and obj.get('kind')=='content_control':
+        node=obj['node'];return [(node,obj['part'],'control_value',_control_expected(node,a['text'],doc),target),
+                                  (node,obj['part'],'control_structure',_control_structure(node),target)]
     if op=='edit_hyperlink_text':
         n,part=_hyperlink_node(obj);return [(n,part.partname,'text',a['text'],target)]
     ps=obj.paragraphs if hasattr(obj,'_tc') else [obj] if hasattr(obj,'_p') else []
@@ -17337,7 +17746,8 @@ def _document_edit_expected(a,obj,source_handles,doc):
         for ix,r in intervals:value=value[:ix]+r['text']+value[ix+len(r['find']):]
     elif op=='fill':
         current=p.text
-        if PLACEHOLDER.search(current):value=PLACEHOLDER.sub(lambda m:value,current,count=1)
+        if 'field_value' in a:value=_field_value_preflight(p,a['field_value'],value)[0]['prefix']+value
+        elif PLACEHOLDER.search(current):value=PLACEHOLDER.sub(lambda m:value,current,count=1)
         elif '\t' in current:value=current[:current.rfind('\t')+1]+value
         elif a.get('_fill_append_after_label') and not hasattr(obj,'_tc') and TRAILING_FIELD_LABEL.fullmatch(current):value=current.rstrip()+(' '+value if value else '')
     out.append((p._p,p.part.partname,'text',value,target))
@@ -17347,6 +17757,8 @@ def _document_edit_expected(a,obj,source_handles,doc):
 
 def _document_edit_observed(node,kind,parts):
     if kind=='text':return _project_review_text(node,True)
+    if kind=='control_value':return _control_value_facts(node)
+    if kind=='control_structure':return _control_structure(node)
     prop=node.find(qn('w:pPr'));style=prop.find(qn('w:pStyle')) if prop is not None else None
     if style is not None:return style.get(qn('w:val'))
     styles=parts.get('word/styles.xml')
@@ -17372,6 +17784,8 @@ def _document_edits_already_satisfied(witnesses,doc):
     if not witnesses:return False
     for node,part,kind,wanted,target in witnesses:
         if kind=='text':observed=_project_review_text(node,True)
+        elif kind=='control_value':observed=_control_value_facts(node)
+        elif kind=='control_structure':observed=_control_structure(node)
         else:
             prop=node.find(qn('w:pPr'));style=prop.find(qn('w:pStyle')) if prop is not None else None
             observed=style.get(qn('w:val')) if style is not None else doc.styles.default(1).style_id
@@ -18338,6 +18752,8 @@ _OBSERVABILITY_CONTAINERS = frozenset(("source", "target", "template", "transact
 
 _OBSERVABILITY_CODES = frozenset((
     'AMBIGUOUS_IMPLICIT_FIELD',
+    'CONTROL_VALUE_PROTECTED', 'CONTROL_VALUE_INVALID', 'CONTROL_POSTCONDITION_MISSING',
+    'FIELD_VALUE_RANGE', 'FIELD_VALUE_PROTECTED',
     'AMBIGUOUS_TEMPLATE_FILENAME',
     'ANNOTATION_COMPLEX',
     'ANNOTATION_ORPHAN',
