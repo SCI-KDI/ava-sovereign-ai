@@ -65,6 +65,9 @@ def furniture(d):
  return sorted((n.split('/')[1].split('.')[0].rstrip('0123456789'), re.sub(r'\d+','',text(x)),tuple(x.xpath('.//w:instrText/text()',namespaces=NS))) for n,x in d.items() if re.match(r'word/(header|footer)\d+\.xml$',n))
 
 def qualify(row,fixtures,pred):
+ if row['requirements'].get('family')=='pv':
+  from pv_checks import qualify as qualify_pv
+  return qualify_pv(row,fixtures,pred)
  req=row['requirements'];a=load(fixtures/row['inputs'][0]);b=load(pred);ss=segments(a);ps=segments(b);ta=tables(a);tb=tables(b);out=[]
  def add(label,ok):out.append({'check':'realworld: '+label,'ok':bool(ok)})
  add('all numbered heading texts and hierarchy preserved',headings(a)==headings(b))

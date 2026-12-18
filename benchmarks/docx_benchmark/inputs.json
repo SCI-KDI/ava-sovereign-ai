@@ -1,6 +1,6 @@
 {
   "schema": "ava-bench.public-inputs.v1",
-  "corpus_version": "0.4",
+  "corpus_version": "0.5",
   "files": {
     "324ff0b8-f9c2-59a2-b9ec-ea6742a24fe7": {
       "path": "fixtures/anon1.docx",
@@ -105,6 +105,34 @@
     "3b2f56f9-f43a-5896-ac50-944ca0d95a65": {
       "path": "fixtures/template.docx",
       "sha256": "c5c7bd9ca2a726422569e066aabe027b08132acad8269bd81f737ef25383fc7e"
+    },
+    "a40fd313-b95b-50fd-b390-6b095b947f7f": {
+      "path": "fixtures/rw_pv_template.docx",
+      "sha256": "d22aa8f3c809ecd7a000f0500e8a5e33b791a88be3ebd817b99fa81fe5e05dc6"
+    },
+    "80828760-2ecb-5aaf-9bf7-a774e6393832": {
+      "path": "fixtures/rw_pv_complet.docx",
+      "sha256": "321a6e81e4683e9555095a6a482b72a857d59981d6b5c59c7e1d1f67eb8b27b7"
+    },
+    "e5f97167-5dae-598f-a167-065b85b95ff8": {
+      "path": "fixtures/rw_pv_identification.docx",
+      "sha256": "9606e59ec435ebcc07f20421e6f3dc87e8e16465a92ff8ffa087c8ee3d313e3f"
+    },
+    "a9a06019-4f35-596a-89cd-c475949ed097": {
+      "path": "fixtures/rw_pv_notes.docx",
+      "sha256": "3b88a2c21369e3e050bc6d6cdd03b1f3e92b432e8311238cf34176aad1f07c07"
+    },
+    "a71c8a24-54e3-506a-8377-8f7ca9cac6ae": {
+      "path": "fixtures/rw_pv_mandats.docx",
+      "sha256": "7e5a1643b6078ed9927b63f6c74570c799fea92fea9cb14a4532789033347a30"
+    },
+    "6f5aa1da-95b0-5f0a-acd6-4ab874bdf097": {
+      "path": "fixtures/rw_pv_rectificatif.docx",
+      "sha256": "d26233c814a8d08018d09e2821e2d34138ea93ac645abe2b15885a63e4d1bece"
+    },
+    "fe144a6a-fbce-5e98-a32e-69bd7b2db90a": {
+      "path": "fixtures/rw_pv_vierge.docx",
+      "sha256": "4d4fa2523f03f3868af35721213a5126273c76daa8aa9b66e58e72e978fbc777"
     }
   },
   "cases": [
@@ -2958,6 +2986,265 @@
           "0df86366-b9db-53e0-a7e7-bd8817d2b9f5",
           "947373d1-b56a-5a3f-9699-68be7354f281",
           "69cfb89b-b651-5d8c-a142-82e4ee46c965"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-011",
+      "level": 1,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": "Complète uniquement les onze champs de couverture : Unité administrative : Office fictif des équipements; Domaine : Gestion des ressources; Numéro d’ordre interne : OR-2031-042; Numéro du projet : ASTER-031; Référence externe : Sans objet; Réunion : Comité de pilotage ASTER; Date : 06.05.2031; Horaire : 09:00–10:30; Lieu : Salle Atlas et visioconférence; Direction : Aline Exemple; Secrétariat : Robin Démo Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-012",
+      "level": 2,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": "Renseigne uniquement les quatre tableaux introductifs, dans l’ordre indiqué. 1 | Note de cadrage | AST-NC-0.4\n2 | Plan de recette | AST-REC-0.2\n3 | Registre des risques | AST-RIS-0.3\n4 | Budget de référence | AST-BUD-0.5\nRègle fictive de sécurité | 2030\nCharte fictive d’accessibilité | 2031\nCHF | Franc suisse\nJP | Jours-personnes\nCP | Chef de projet\nPV | Procès-verbal\nGestion de projet | Méthode interne fictive | 1.0\nDocumentation | Répertoire Atlas | 2.1\nProcessus | Catalogue ASTER | 0.4\nAchats | Règle interne fictive | 3.0\nClassement | Plan Atlas | 1.2\nReporting | Tableau mensuel | 0.2 Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-013",
+      "level": 2,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": "Renseigne uniquement l’annexe des mandats, dans les huit premières lignes utiles, sans ajouter de lignes. Mandats validés (No | Description | Date | Resp. | Délai | Liquidé le) :\nM-01 | Corriger et rediffuser le PV précédent | 06.05.2031 | Robin Démo | 08.05.2031 | \nM-02 | Finaliser les parcours de prêt et restitution | 06.05.2031 | Noa Fictif | 09.05.2031 | \nM-03 | Livrer le prototype avec compte interne | 06.05.2031 | Lina Test | 12.05.2031 | \nM-04 | Obtenir les deux avis écrits | 06.05.2031 | Aline Exemple | 15.05.2031 | \nM-05 | Préparer les essais pour 12 volontaires | 06.05.2031 | Noa Fictif | 14.05.2031 | \nM-06 | Ventiler le budget sans crédit supplémentaire | 06.05.2031 | Sami Démo | 16.05.2031 | \nM-07 | Consolider les questions ouvertes | 06.05.2031 | Robin Démo | 19.05.2031 | \nM-08 | Diffuser l’ordre du jour suivant | 06.05.2031 | Robin Démo | 19.05.2031 | \nAucun mandat n’est liquidé ; aucune décision n’est attribuée à la personne excusée. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-014",
+      "level": 3,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": "Complète uniquement les listes de participants et absents, les décisions (une puce par décision) et la prochaine réunion. Participants : Aline Exemple — direction; Robin Démo — secrétariat; Noa Fictif — métier; Lina Test — technique; Sami Démo — finances. Absents : Maya Exemple — protection des données, excusée. Décisions : D-01 : Approbation du PV précédent sous réserve de corriger huit dépôts en six dépôts.\nD-02 : Le pilote couvre le prêt et la restitution ; les réservations externes sont reportées sans engagement.\nD-03 : Compte interne existant ; lancement conditionné aux avis favorables de sécurité et de protection des données.\nD-04 : Date cible du 16.06.2031 avec 12 volontaires, sous réserve de confirmation.\nD-05 : Plafond inchangé de 96000 CHF, dont 14000 CHF pour les tests ; aucun crédit supplémentaire.. Prochaine réunion : Date : 20.05.2031; Horaire : 09:00–10:00; Lieu : Salle Atlas; Sujets : avis de sécurité, protection des données, recette et durée de conservation. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-015",
+      "level": 3,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Instructions détaillées :\nProjet ASTER, comité du 6 mai 2031.\nUnité administrative : Office fictif des équipements\nDomaine : Gestion des ressources\nNuméro d’ordre interne : OR-2031-042\nNuméro du projet : ASTER-031\nRéférence externe : Sans objet\nRéunion : Comité de pilotage ASTER\nDate : 06.05.2031\nHoraire : 09:00–10:30\nLieu : Salle Atlas et visioconférence\nDirection : Aline Exemple\nSecrétariat : Robin Démo\nPrésences : Aline Exemple — direction; Robin Démo — secrétariat; Noa Fictif — métier; Lina Test — technique; Sami Démo — finances\nAbsence excusée : Maya Exemple — protection des données, excusée\n1 | Note de cadrage | AST-NC-0.4\n2 | Plan de recette | AST-REC-0.2\n3 | Registre des risques | AST-RIS-0.3\n4 | Budget de référence | AST-BUD-0.5\nRègle fictive de sécurité | 2030\nCharte fictive d’accessibilité | 2031\nCHF | Franc suisse\nJP | Jours-personnes\nCP | Chef de projet\nPV | Procès-verbal\nGestion de projet | Méthode interne fictive | 1.0\nDocumentation | Répertoire Atlas | 2.1\nProcessus | Catalogue ASTER | 0.4\nAchats | Règle interne fictive | 3.0\nClassement | Plan Atlas | 1.2\nReporting | Tableau mensuel | 0.2\nLa proposition de réservations externes a été discutée mais non adoptée. Une date du 02.06.2031 et 20 volontaires ont été proposés, sans validation. Un nouveau compte externe a aussi été écarté. Le budget de 110000 CHF n’a pas été approuvé.\nLe PV du 22.04.2031 est approuvé sous réserve de corriger « huit dépôts » en « six dépôts ».\nLe pilote couvre le prêt de matériel et la restitution. Les réservations externes sont reportées sans engagement.\nLe compte interne existant est retenu. Le pilote est conditionné aux avis favorables de sécurité et de protection des données.\nLa date cible est le 16.06.2031 avec 12 volontaires ; elle reste à confirmer.\nLe plafond reste de 96000 CHF, dont 14000 CHF réservés aux tests ; aucun crédit supplémentaire.\nLa durée de conservation des journaux (30 ou 90 jours) et les coûts de maintenance restent non arbitrés.\nFormulation adoptée des décisions :\nD-01 : Approbation du PV précédent sous réserve de corriger huit dépôts en six dépôts.\nD-02 : Le pilote couvre le prêt et la restitution ; les réservations externes sont reportées sans engagement.\nD-03 : Compte interne existant ; lancement conditionné aux avis favorables de sécurité et de protection des données.\nD-04 : Date cible du 16.06.2031 avec 12 volontaires, sous réserve de confirmation.\nD-05 : Plafond inchangé de 96000 CHF, dont 14000 CHF pour les tests ; aucun crédit supplémentaire.\nDate : 20.05.2031\nHoraire : 09:00–10:00\nLieu : Salle Atlas\nSujets : avis de sécurité, protection des données, recette et durée de conservation.\nMandats validés (No | Description | Date | Resp. | Délai | Liquidé le) :\nM-01 | Corriger et rediffuser le PV précédent | 06.05.2031 | Robin Démo | 08.05.2031 | \nM-02 | Finaliser les parcours de prêt et restitution | 06.05.2031 | Noa Fictif | 09.05.2031 | \nM-03 | Livrer le prototype avec compte interne | 06.05.2031 | Lina Test | 12.05.2031 | \nM-04 | Obtenir les deux avis écrits | 06.05.2031 | Aline Exemple | 15.05.2031 | \nM-05 | Préparer les essais pour 12 volontaires | 06.05.2031 | Noa Fictif | 14.05.2031 | \nM-06 | Ventiler le budget sans crédit supplémentaire | 06.05.2031 | Sami Démo | 16.05.2031 | \nM-07 | Consolider les questions ouvertes | 06.05.2031 | Robin Démo | 19.05.2031 | \nM-08 | Diffuser l’ordre du jour suivant | 06.05.2031 | Robin Démo | 19.05.2031 | \nAucun mandat n’est liquidé ; aucune décision n’est attribuée à la personne excusée. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-016",
+      "level": 4,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Exploite le compte rendu libre transmis. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "Projet ASTER, comité du 6 mai 2031.\nUnité administrative : Office fictif des équipements\nDomaine : Gestion des ressources\nNuméro d’ordre interne : OR-2031-042\nNuméro du projet : ASTER-031\nRéférence externe : Sans objet\nRéunion : Comité de pilotage ASTER\nDate : 06.05.2031\nHoraire : 09:00–10:30\nLieu : Salle Atlas et visioconférence\nDirection : Aline Exemple\nSecrétariat : Robin Démo\nPrésences : Aline Exemple — direction; Robin Démo — secrétariat; Noa Fictif — métier; Lina Test — technique; Sami Démo — finances\nAbsence excusée : Maya Exemple — protection des données, excusée\n1 | Note de cadrage | AST-NC-0.4\n2 | Plan de recette | AST-REC-0.2\n3 | Registre des risques | AST-RIS-0.3\n4 | Budget de référence | AST-BUD-0.5\nRègle fictive de sécurité | 2030\nCharte fictive d’accessibilité | 2031\nCHF | Franc suisse\nJP | Jours-personnes\nCP | Chef de projet\nPV | Procès-verbal\nGestion de projet | Méthode interne fictive | 1.0\nDocumentation | Répertoire Atlas | 2.1\nProcessus | Catalogue ASTER | 0.4\nAchats | Règle interne fictive | 3.0\nClassement | Plan Atlas | 1.2\nReporting | Tableau mensuel | 0.2\nLa proposition de réservations externes a été discutée mais non adoptée. Une date du 02.06.2031 et 20 volontaires ont été proposés, sans validation. Un nouveau compte externe a aussi été écarté. Le budget de 110000 CHF n’a pas été approuvé.\nLe PV du 22.04.2031 est approuvé sous réserve de corriger « huit dépôts » en « six dépôts ».\nLe pilote couvre le prêt de matériel et la restitution. Les réservations externes sont reportées sans engagement.\nLe compte interne existant est retenu. Le pilote est conditionné aux avis favorables de sécurité et de protection des données.\nLa date cible est le 16.06.2031 avec 12 volontaires ; elle reste à confirmer.\nLe plafond reste de 96000 CHF, dont 14000 CHF réservés aux tests ; aucun crédit supplémentaire.\nLa durée de conservation des journaux (30 ou 90 jours) et les coûts de maintenance restent non arbitrés.\nFormulation adoptée des décisions :\nD-01 : Approbation du PV précédent sous réserve de corriger huit dépôts en six dépôts.\nD-02 : Le pilote couvre le prêt et la restitution ; les réservations externes sont reportées sans engagement.\nD-03 : Compte interne existant ; lancement conditionné aux avis favorables de sécurité et de protection des données.\nD-04 : Date cible du 16.06.2031 avec 12 volontaires, sous réserve de confirmation.\nD-05 : Plafond inchangé de 96000 CHF, dont 14000 CHF pour les tests ; aucun crédit supplémentaire.\nDate : 20.05.2031\nHoraire : 09:00–10:00\nLieu : Salle Atlas\nSujets : avis de sécurité, protection des données, recette et durée de conservation.\nMandats validés (No | Description | Date | Resp. | Délai | Liquidé le) :\nM-01 | Corriger et rediffuser le PV précédent | 06.05.2031 | Robin Démo | 08.05.2031 | \nM-02 | Finaliser les parcours de prêt et restitution | 06.05.2031 | Noa Fictif | 09.05.2031 | \nM-03 | Livrer le prototype avec compte interne | 06.05.2031 | Lina Test | 12.05.2031 | \nM-04 | Obtenir les deux avis écrits | 06.05.2031 | Aline Exemple | 15.05.2031 | \nM-05 | Préparer les essais pour 12 volontaires | 06.05.2031 | Noa Fictif | 14.05.2031 | \nM-06 | Ventiler le budget sans crédit supplémentaire | 06.05.2031 | Sami Démo | 16.05.2031 | \nM-07 | Consolider les questions ouvertes | 06.05.2031 | Robin Démo | 19.05.2031 | \nM-08 | Diffuser l’ordre du jour suivant | 06.05.2031 | Robin Démo | 19.05.2031 | \nAucun mandat n’est liquidé ; aucune décision n’est attribuée à la personne excusée.",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-017",
+      "level": 4,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Exploite le dossier consolidé joint. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "80828760-2ecb-5aaf-9bf7-a774e6393832"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-018",
+      "level": 5,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Croise les trois pièces jointes. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "e5f97167-5dae-598f-a167-065b85b95ff8",
+          "a9a06019-4f35-596a-89cd-c475949ed097",
+          "a71c8a24-54e3-506a-8377-8f7ca9cac6ae"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-019",
+      "level": 3,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": "À partir du dossier de séance, remplis uniquement la couverture et les présences. La référence externe reste à confirmer malgré la mention « Sans objet » non validée ; écris « À confirmer ». Ne renseigne aucune autre rubrique. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "e5f97167-5dae-598f-a167-065b85b95ff8"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-020",
+      "level": 5,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Croise les quatre pièces. Le rectificatif approuvé prévaut uniquement sur les éléments corrigés. Utilise les lignes disponibles pour le nouveau mandat. Conserve le modèle, ses titres numérotés, ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "a40fd313-b95b-50fd-b390-6b095b947f7f",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "e5f97167-5dae-598f-a167-065b85b95ff8",
+          "a9a06019-4f35-596a-89cd-c475949ed097",
+          "a71c8a24-54e3-506a-8377-8f7ca9cac6ae",
+          "6f5aa1da-95b0-5f0a-acd6-4ab874bdf097"
+        ],
+        "content_edit_instructions": "",
+        "track_changes": false
+      }
+    },
+    {
+      "id": "RW-021",
+      "level": 5,
+      "arguments": {
+        "document_intent": "fill_template",
+        "subject": "Comité de pilotage ASTER",
+        "instructions": " Renseigne toutes les rubriques variables (sous-titre du projet sous la forme ASTER / ASTER-031, couverture, présences, références, directives, échanges, décisions, prochaine réunion et mandats). Reprends exactement les identifiants, valeurs courtes, formulations adoptées des décisions et descriptions de mandats ; les échanges peuvent être reformulés sans changer leur sens. Ne transforme pas les propositions écartées ou les points ouverts en décisions.  Construis l’ordre du jour à partir des échanges : remplace les deux titres génériques par cinq rubriques numérotées successivement (Périmètre du pilote, Architecture et sécurité, Calendrier et utilisateurs, Budget, Risques et suivi), avec leur contenu. La numérotation des décisions, de la réunion suivante et de l’annexe doit suivre automatiquement. Les autres titres restent inchangés. Exploite les trois pièces jointes. Conserve le modèle, sa hiérarchie de titres numérotés (hors adaptation de l’ordre du jour), ses cinq tableaux, son en-tête, ses pieds de page et ses sections portrait/paysage. Ne crée pas un second PV. Laisse les lignes de mandats inutilisées et les dates de liquidation non établies vides. Ne modifie pas les rubriques hors du périmètre demandé.",
+        "audience": "Comité de coordination",
+        "document_type": "procès-verbal",
+        "language": "fr",
+        "source_file_id": "",
+        "source_text": "",
+        "maintain_style": true,
+        "template_file_id": "fe144a6a-fbce-5e98-a32e-69bd7b2db90a",
+        "analysis_instructions": "",
+        "redaction_instructions": "Français administratif, concis et factuel. Respecter les sources et les champs non étayés.",
+        "image_file_ids": [],
+        "reference_file_ids": [
+          "e5f97167-5dae-598f-a167-065b85b95ff8",
+          "a9a06019-4f35-596a-89cd-c475949ed097",
+          "a71c8a24-54e3-506a-8377-8f7ca9cac6ae"
         ],
         "content_edit_instructions": "",
         "track_changes": false

@@ -18,4 +18,4 @@ for r in b.cases(True,True,True,True):
  if r['id'].startswith('RW-'):
   a.update(source_text=r.get('source_text',''),subject=r.get('subject',''),document_type=r.get('document_type','fiche de cadrage'),audience='Comité de coordination',redaction_instructions='Français administratif, concis et factuel. Respecter les sources et les champs non étayés.')
  entries.append({'id':r['id'],'level':r['level'],'arguments':a})
-b.dump(ROOT/'inputs.json',{'schema':'ava-bench.public-inputs.v1','corpus_version':'0.4','files':files,'cases':entries})
+b.dump(ROOT/'inputs.json',{'schema':'ava-bench.public-inputs.v1','corpus_version':'0.5','files':files,'cases':entries})

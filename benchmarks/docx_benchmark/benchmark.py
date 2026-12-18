@@ -20,7 +20,9 @@ def cases(stress=False, extra=False, qualification=False, realworld=False):
             for i,r in enumerate(csv.DictReader(f,delimiter='|'),1):
                 assert None not in r and all(r.values()),(src,i,r)
                 r['id']=f'{prefix}-{i:03}';r['level']=int(r['level']);r['inputs']=[] if r['inputs']=='-' else [name_to_file(x) for x in r['inputs'].split(',')];r['auto']=[] if r['auto']=='-' else r['auto'].split(';');rows.append(r)
-    if realworld: rows.extend(json.loads((ROOT/'realworld_tasks.json').read_text(encoding='utf8')))
+    if realworld:
+        rows.extend(json.loads((ROOT/'realworld_tasks.json').read_text(encoding='utf8')))
+        rows.extend(json.loads((ROOT/'pv_tasks.json').read_text(encoding='utf8')))
     return rows
 
 def read_doc(path):
